@@ -245,7 +245,7 @@ export const HeroSection: React.FC = () => {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
-    let animId: number;
+    let animId = 0;
     const tiltRad = (-18 * Math.PI) / 180;
     const cosTilt = Math.cos(tiltRad);
     const sinTilt = Math.sin(tiltRad);
@@ -256,7 +256,6 @@ export const HeroSection: React.FC = () => {
       const baseAngle = angleRef.current;
       const { rx, ry } = radii;
 
-      // 1. Auto-rotate all 10 Platform Icons along the orbit around the picture
       CONTINUOUS_ORBIT_PLATFORMS.forEach((_, index) => {
         const el = iconRefs.current[index];
         if (!el) return;
@@ -268,9 +267,8 @@ export const HeroSection: React.FC = () => {
         const x = rawX * cosTilt - rawY * sinTilt;
         const y = rawX * sinTilt + rawY * cosTilt + yShift;
 
-        // Depth sorting: rawY >= 0 is FRONT, rawY < 0 is BACK (behind portrait)
         const isFront = rawY >= 0;
-        const depthFactor = (rawY / ry + 1) / 2; // 0 to 1
+        const depthFactor = (rawY / ry + 1) / 2;
         const scale = 0.85 + 0.25 * depthFactor;
         const opacity = 0.75 + 0.25 * depthFactor;
 
@@ -279,7 +277,6 @@ export const HeroSection: React.FC = () => {
         el.style.opacity = `${opacity}`;
       });
 
-      // 2. Auto-rotate all 10 Golden Energy Beads along the orbit
       CONTINUOUS_ORBIT_BEADS.forEach((baseDeg, index) => {
         const el = beadRefs.current[index];
         if (!el) return;
@@ -299,6 +296,10 @@ export const HeroSection: React.FC = () => {
       });
     };
 
+    // Place icons cleanly once immediately (keeps mobile & reduced-motion smooth with zero main-thread loop)
+    updatePositions();
+    if (prefersReducedMotion || window.innerWidth < 1024) return;
+
     let isVisible = true;
     const handleVisibility = () => {
       isVisible = !document.hidden;
@@ -315,10 +316,11 @@ export const HeroSection: React.FC = () => {
     );
     if (heroEl) observer.observe(heroEl);
 
-    const animate = () => {
-      if (isVisible && isHeroInView) {
-        // Smooth continuous auto-rotation (slows down slightly on hover for easy clicking)
-        const speed = isHoveredRef.current ? 0.03 : 0.2;
+    let lastTick = 0;
+    const animate = (now: number) => {
+      if (isVisible && isHeroInView && now - lastTick >= 33) {
+        lastTick = now;
+        const speed = isHoveredRef.current ? 0.06 : 0.38;
         angleRef.current = (angleRef.current + speed) % 360;
         updatePositions();
       }
@@ -341,9 +343,9 @@ export const HeroSection: React.FC = () => {
     >
       {/* Dark Blue & Metallic Gold Ambient Atmosphere */}
       <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-[radial-gradient(circle_at_50%_50%,rgba(30,64,175,0.2)_0%,rgba(212,175,55,0.1)_45%,transparent_75%)] blur-3xl opacity-90 animate-ambient-glow" />
-        <div className="absolute top-8 right-1/4 w-[420px] h-[420px] bg-[radial-gradient(circle,rgba(212,175,55,0.09)_0%,transparent_70%)] blur-2xl" />
-        <div className="absolute bottom-6 left-12 w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(30,64,175,0.15)_0%,transparent_70%)] blur-2xl" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-[radial-gradient(circle_at_50%_50%,rgba(30,64,175,0.2)_0%,rgba(212,175,55,0.1)_45%,transparent_75%)] opacity-85" />
+        <div className="hidden sm:block absolute top-8 right-1/4 w-[420px] h-[420px] bg-[radial-gradient(circle,rgba(212,175,55,0.09)_0%,transparent_70%)]" />
+        <div className="hidden sm:block absolute bottom-6 left-12 w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(30,64,175,0.15)_0%,transparent_70%)]" />
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 w-full">
@@ -356,11 +358,8 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-7 flex flex-col items-start text-left z-10 lg:pr-8"
           >
             {/* Metallic Gold Eyebrow Badge */}
-            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-1.5 sm:py-1 rounded-2xl sm:rounded-full bg-[#050D20]/90 border border-[#D4AF37]/40 shadow-[0_0_18px_rgba(212,175,55,0.18)] mb-5 backdrop-blur-md">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F3CF7A] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
-              </span>
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-1.5 sm:py-1 rounded-2xl sm:rounded-full bg-[#050D20]/95 border border-[#D4AF37]/40 shadow-[0_0_18px_rgba(212,175,55,0.18)] mb-5">
+              <span className="inline-flex rounded-full h-2 w-2 bg-[#D4AF37] shrink-0" />
               <span className="text-[11px] sm:text-xs font-bold tracking-widest metallic-gold-text uppercase whitespace-nowrap">
                 MH MARKETING
               </span>
@@ -424,7 +423,7 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-5 flex items-center justify-center relative mt-6 lg:mt-0 select-none"
           >
             {/* Deep Radiant Ambient Backglow */}
-            <div className="absolute w-[440px] h-[440px] sm:w-[520px] sm:h-[520px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.2)_0%,rgba(30,64,175,0.18)_45%,transparent_70%)] blur-3xl pointer-events-none -z-10 animate-ambient-glow" />
+            <div className="absolute w-[440px] h-[440px] sm:w-[520px] sm:h-[520px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,rgba(30,64,175,0.18)_45%,transparent_70%)] pointer-events-none -z-10" />
 
             {/* STAGE CONTAINER: Picture sits inside horizontal ring matching Picture 2 */}
             <div

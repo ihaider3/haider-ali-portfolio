@@ -39,17 +39,14 @@ export const CertificatesSection: React.FC = () => {
       className="py-16 sm:py-20 lg:py-24 relative overflow-hidden w-full"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-10 w-[700px] h-[550px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_45%,transparent_75%)] blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/2 left-10 w-[700px] h-[550px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_45%,transparent_75%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         {/* Section Header: Pill Badge + 1-Line Metallic Gold Title */}
         <ScrollReveal delay={0} className="text-center max-w-4xl mx-auto mb-14">
           {/* Section Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20]/90 border border-[#D4AF37]/35 mb-3 backdrop-blur-md shadow-sm">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4C2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
-            </span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20] border border-[#D4AF37]/35 mb-3 shadow-sm">
+            <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] metallic-gold-text uppercase">
               CERTIFICATES
             </span>
@@ -180,7 +177,7 @@ const LargeCertificateCard: React.FC<CertCardProps> = ({ cert, onOpen }) => {
           </div>
 
           {/* Category Tag Badge */}
-          <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-[#040B1D]/90 text-[#FFF4C2] border border-[#D4AF37]/50 backdrop-blur-md shadow-sm">
+          <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-[#040B1D]/95 text-[#FFF4C2] border border-[#D4AF37]/50 shadow-sm">
             {cert.category}
           </span>
         </div>
@@ -305,7 +302,7 @@ const MediumCertificateCard: React.FC<CertCardProps> = ({ cert, onOpen }) => {
             </span>
           </div>
 
-          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#040B1D]/90 text-[#FFF4C2] border border-[#D4AF37]/45 backdrop-blur-md">
+          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#040B1D]/95 text-[#FFF4C2] border border-[#D4AF37]/45">
             {cert.category}
           </span>
         </div>

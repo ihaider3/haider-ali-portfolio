@@ -12,12 +12,12 @@ export const WebProjectsSection: React.FC = () => {
       className="py-14 sm:py-20 lg:py-24 relative overflow-hidden w-full scroll-mt-24"
     >
       {/* Subtle Blue & Gold Ambient Lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[520px] bg-[radial-gradient(circle,rgba(56,189,248,0.14)_0%,rgba(212,175,55,0.12)_50%,transparent_75%)] blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[520px] bg-[radial-gradient(circle,rgba(56,189,248,0.14)_0%,rgba(212,175,55,0.12)_50%,transparent_75%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 relative z-10 w-full">
         {/* Section Header */}
         <ScrollReveal delay={0} className="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-[#38BDF8]/20 via-[#D4AF37]/25 to-[#8F6A2A]/25 border-2 border-[#D4AF37]/80 shadow-[0_0_24px_rgba(212,175,55,0.35)] mb-4 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#061129] border-2 border-[#D4AF37]/80 shadow-[0_0_20px_rgba(212,175,55,0.3)] mb-4">
             <Code2 className="w-4 h-4 text-[#38BDF8]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] metallic-gold-text uppercase">
               WEB PROJECTS

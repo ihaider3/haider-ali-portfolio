@@ -189,16 +189,13 @@ export const ContactSection: React.FC = () => {
       className="py-16 sm:py-20 lg:py-24 relative overflow-hidden w-full"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/4 w-[750px] h-[550px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_50%,transparent_75%)] blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/3 left-1/4 w-[750px] h-[550px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_50%,transparent_75%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         {/* Section Header */}
         <ScrollReveal delay={0} className="text-center max-w-4xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20]/90 border border-[#D4AF37]/35 mb-3 backdrop-blur-md shadow-sm">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4C2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
-            </span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20] border border-[#D4AF37]/35 mb-3 shadow-sm">
+            <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] metallic-gold-text uppercase">
               CONTACT
             </span>

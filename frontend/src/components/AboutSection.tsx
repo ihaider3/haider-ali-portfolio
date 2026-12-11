@@ -14,17 +14,13 @@ export const AboutSection: React.FC = () => {
       className="py-12 sm:py-16 lg:py-20 relative overflow-hidden w-full"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(30,64,175,0.18)_0%,rgba(212,175,55,0.1)_50%,transparent_75%)] blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,transparent_70%)] blur-2xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/2 left-0 -translate-y-1/2 w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(30,64,175,0.16)_0%,rgba(212,175,55,0.08)_50%,transparent_75%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         {/* Section Header with Specular Metallic Gold "ABOUT" Badge */}
         <ScrollReveal delay={0} className="max-w-3xl mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37]/25 via-[#F3CF7A]/35 to-[#8F6A2A]/25 border-2 border-[#D4AF37]/75 shadow-[0_0_22px_rgba(212,175,55,0.35)] mb-3.5 backdrop-blur-md">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4C2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
-            </span>
+          <div className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-[#061129] border-2 border-[#D4AF37]/75 shadow-[0_0_20px_rgba(212,175,55,0.3)] mb-3.5">
+            <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.2em] metallic-gold-text uppercase">
               ABOUT
             </span>
@@ -46,13 +42,13 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Main Story Narrative */}
           <ScrollReveal delay={100} className="lg:col-span-7 space-y-4 sm:space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
-            <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#040C22]/90 backdrop-blur-xl border border-[#F3CF7A]/40 shadow-[0_12px_35px_rgba(2,6,18,0.85),inset_0_0_20px_rgba(212,175,55,0.06)]">
+            <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#040C22]/95 border border-[#F3CF7A]/40 shadow-[0_12px_35px_rgba(2,6,18,0.85),inset_0_0_20px_rgba(212,175,55,0.06)]">
               <p>
                 <strong className="text-white font-bold">Haider Ali</strong> is a Digital Marketing expert (5+ years) who also builds websites and web tools (1 year). He does not only run ads — he builds the websites, landing pages and tools that ads send traffic to, so marketing and development work together.
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#040C22]/75 backdrop-blur-md border border-[#D4AF37]/25 space-y-3.5 shadow-md">
+            <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#040C22]/90 border border-[#D4AF37]/25 space-y-3.5 shadow-md">
               <p>
                 Over the years, I have managed multiple pages and marketing projects for businesses connected with Pakistan and international markets including the{" "}
                 <strong className="metallic-gold-text font-bold">
@@ -71,7 +67,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Education Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#040C22]/90 backdrop-blur-xl border border-[#D4AF37]/35 shadow-md flex items-start sm:items-center gap-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#040C22]/95 border border-[#D4AF37]/35 shadow-md flex items-start sm:items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
                 <GraduationCap className="w-5 h-5 text-[#F3CF7A]" />
               </div>
@@ -110,7 +106,7 @@ export const AboutSection: React.FC = () => {
           {/* Right Column: Visual Factual Stats with Realistic 3D Medallion Icons */}
           <ScrollReveal delay={180} className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-4.5">
             {/* Stat 1: 5+ Years Industry Experience */}
-            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
+            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/95 border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
               {/* Realistic 3D Gold Ribbon Trophy Medallion */}
               <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FFE58F] via-[#D4AF37] to-[#8F6A2A] p-[2px] shadow-[0_4px_16px_rgba(212,175,55,0.4)] shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <div className="w-full h-full rounded-[14px] bg-[#040C22] flex items-center justify-center relative overflow-hidden">
@@ -142,7 +138,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Stat 2: Multiple Pages Actively Managed */}
-            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
+            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/95 border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
               {/* Realistic 3D Stacked Social Feed / Dashboard */}
               <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FFE58F] via-[#D4AF37] to-[#8F6A2A] p-[2px] shadow-[0_4px_16px_rgba(212,175,55,0.4)] shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <div className="w-full h-full rounded-[14px] bg-[#040C22] flex items-center justify-center relative overflow-hidden">
@@ -171,7 +167,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Stat 3: Local + Global Cross-Border Reach */}
-            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
+            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/95 border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
               {/* Realistic 3D Holographic Globe with Gold Equator & Pin */}
               <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FFE58F] via-[#D4AF37] to-[#8F6A2A] p-[2px] shadow-[0_4px_16px_rgba(212,175,55,0.4)] shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <div className="w-full h-full rounded-[14px] bg-[#040C22] flex items-center justify-center relative overflow-hidden">
@@ -198,7 +194,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Stat 4: Web Development & Unified Execution */}
-            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
+            <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/95 border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
               <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FFE58F] via-[#D4AF37] to-[#8F6A2A] p-[2px] shadow-[0_4px_16px_rgba(212,175,55,0.4)] shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <div className="w-full h-full rounded-[14px] bg-[#040C22] flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.35)_0%,transparent_70%)]" />

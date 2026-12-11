@@ -488,19 +488,14 @@ export const ServicesSection: React.FC = () => {
       aria-label="Digital Marketing Services"
       className="py-14 sm:py-20 lg:py-24 relative overflow-hidden w-full scroll-mt-24"
     >
-      {/* Radiant Glowing Ambient Atmosphere - Bright & Luminous */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,rgba(30,64,175,0.25)_45%,transparent_75%)] blur-3xl pointer-events-none -z-10 animate-ambient-glow" />
-      <div className="absolute top-1/3 right-0 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(56,189,248,0.2)_0%,transparent_70%)] blur-2xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.2)_0%,transparent_70%)] blur-2xl pointer-events-none -z-10" />
+      {/* Radiant Glowing Ambient Atmosphere */}
+      <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.18)_0%,rgba(30,64,175,0.22)_45%,transparent_75%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 relative z-10 w-full">
         {/* Section Header: Specular Metallic Gold "SERVICES" Pill Badge */}
         <ScrollReveal delay={0} className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-[#D4AF37]/30 via-[#F3CF7A]/40 to-[#8F6A2A]/30 border-2 border-[#D4AF37] shadow-[0_0_28px_rgba(212,175,55,0.45)] mb-4 backdrop-blur-md">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4C2] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
-            </span>
+          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#061129] border-2 border-[#D4AF37] shadow-[0_0_24px_rgba(212,175,55,0.35)] mb-4">
+            <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-black tracking-[0.25em] metallic-gold-text uppercase">
               SERVICES
             </span>
@@ -552,11 +547,11 @@ export const ServicesSection: React.FC = () => {
 
                       {/* Top Badges (NO NUMBERS! Clean Pill Framing) */}
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 z-10">
-                        <span className="text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#020614]/90 border border-[#D4AF37]/70 text-[#FFF4C2] shadow-md backdrop-blur-md">
+                        <span className="text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#020614]/95 border border-[#D4AF37]/70 text-[#FFF4C2] shadow-md">
                           {service.pillarBadge}
                         </span>
                         <span
-                          className="text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#020614]/90 border border-white/25 shadow-md backdrop-blur-md"
+                          className="text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#020614]/95 border border-white/25 shadow-md"
                           style={{ color: service.metricColor || "#38BDF8" }}
                         >
                           {service.metricBadge}
@@ -564,7 +559,7 @@ export const ServicesSection: React.FC = () => {
                       </div>
 
                       {/* Bottom-right Official Brand Icon Badge */}
-                      <div className="absolute bottom-2.5 right-2.5 z-10 w-8 h-8 rounded-xl bg-[#03091E]/95 border border-[#D4AF37]/60 shadow-[0_0_12px_rgba(212,175,55,0.4)] flex items-center justify-center p-1.5 backdrop-blur-md group-hover:scale-115 transition-transform">
+                      <div className="absolute bottom-2.5 right-2.5 z-10 w-8 h-8 rounded-xl bg-[#03091E]/95 border border-[#D4AF37]/60 shadow-[0_0_12px_rgba(212,175,55,0.4)] flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform">
                         <BrandIcon name={service.brandIcon} size={17} mode="authentic" />
                       </div>
                     </div>

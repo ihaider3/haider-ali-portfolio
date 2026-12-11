@@ -167,11 +167,9 @@
   pointer-events: none;
 }
 
-/* Glassmorphic Dark Blue Panels */
+/* Glassmorphic Dark Blue Panels (Compositor-Friendly High-Contrast Surface) */
 .glass-blue-panel {
-  background: rgba(5, 13, 32, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(5, 13, 32, 0.94);
   border: 1px solid rgba(212, 175, 55, 0.25);
   box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.75), 0 0 20px -5px rgba(30, 64, 175, 0.18);
 }
@@ -241,8 +239,7 @@
 }
 
 .metallic-outline-button {
-  background: rgba(4, 12, 34, 0.85);
-  backdrop-filter: blur(16px);
+  background: rgba(4, 12, 34, 0.94);
   border: 2px solid rgba(212, 175, 55, 0.7);
   color: #FFF4C2;
   font-weight: 700;
@@ -397,7 +394,7 @@
 }
 
 .animate-ambient-glow {
-  animation: ambient-glow-pulse 8s ease-in-out infinite;
+  opacity: 0.78;
 }
 
 /* ==========================================================================
@@ -422,93 +419,60 @@
    WHATSAPP COOPERATIVE DOCK AUTO-ANIMATIONS (Pill + Hand + Real Button)
    ========================================================================== */
 
-/* 1. Pill Badge Subtle Nudge & Glow (Directs attention towards WhatsApp) */
+/* 1. Pill Badge Subtle Nudge (GPU transform-only for 60fps compositing) */
 @keyframes auto-wa-pill-nudge {
-  0%, 100% {
+  0%, 100%, 75%, 90% {
     transform: translate3d(0, 0, 0);
-    border-color: rgba(37, 211, 102, 0.45);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 15px rgba(37, 211, 102, 0.2);
   }
-  22% {
+  22%, 50% {
     transform: translate3d(2px, 0, 0);
   }
   38% {
-    /* Nudges forward towards WhatsApp button as hand points */
     transform: translate3d(5px, 0, 0);
-    border-color: rgba(37, 211, 102, 0.85);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.9), 0 0 24px rgba(37, 211, 102, 0.45);
-  }
-  50% {
-    transform: translate3d(2px, 0, 0);
   }
   62% {
     transform: translate3d(4px, 0, 0);
-    border-color: rgba(37, 211, 102, 0.75);
-    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.9), 0 0 20px rgba(37, 211, 102, 0.35);
-  }
-  75%, 90% {
-    transform: translate3d(0, 0, 0);
-    border-color: rgba(37, 211, 102, 0.45);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 15px rgba(37, 211, 102, 0.2);
   }
 }
 
-/* 2. Hand Gesture (Smoothly points and moves towards the WhatsApp button) */
+/* 2. Hand Gesture (GPU transform/opacity-only) */
 @keyframes auto-wa-hand-gesture {
   0%, 100% {
     transform: translate3d(-3px, 0, 0) scale(1);
     opacity: 0.95;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
   }
   20% {
-    /* Moves forward toward WhatsApp */
     transform: translate3d(3px, 0, 0) scale(1.05);
     opacity: 1;
   }
   38% {
-    /* Intentional point & gesture toward WhatsApp button */
-    transform: translate3d(9px, 0, 0) scale(1.15);
-    filter: drop-shadow(0 0 12px rgba(37, 211, 102, 0.85));
+    transform: translate3d(9px, 0, 0) scale(1.14);
   }
   48% {
-    /* Gentle elastic rebound */
     transform: translate3d(4px, 0, 0) scale(1.03);
   }
   62% {
-    /* Second rhythmic point toward WhatsApp */
-    transform: translate3d(8px, 0, 0) scale(1.1);
-    filter: drop-shadow(0 0 10px rgba(37, 211, 102, 0.7));
+    transform: translate3d(8px, 0, 0) scale(1.09);
   }
   74%, 88% {
-    /* Returns smoothly to starting position */
     transform: translate3d(-3px, 0, 0) scale(1);
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
     opacity: 0.95;
   }
 }
 
-/* 3. Real WhatsApp Button Zoom Pop (Reacts dynamically to hand gesture) */
+/* 3. Real WhatsApp Button Zoom Pop (GPU transform-only) */
 @keyframes auto-wa-button-zoom {
-  0%, 30%, 100% {
+  0%, 30%, 72%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.48), 0 4px 15px rgba(0, 0, 0, 0.4);
   }
   38% {
-    /* Hand points/taps: BUTTON ZOOMS & BURSTS WITH VIBRANT GLOW! */
-    transform: scale(1.15);
-    box-shadow: 0 18px 45px rgba(37, 211, 102, 0.85), 0 0 40px rgba(37, 211, 102, 0.65);
+    transform: scale(1.12);
   }
   48% {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   62% {
-    /* Second subtle pulse */
-    transform: scale(1.09);
-    box-shadow: 0 14px 38px rgba(37, 211, 102, 0.75), 0 0 30px rgba(37, 211, 102, 0.5);
-  }
-  72% {
-    transform: scale(1);
-    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.48), 0 4px 15px rgba(0, 0, 0, 0.4);
+    transform: scale(1.07);
   }
 }
 
@@ -524,18 +488,15 @@
 
 .animate-wa-pill-nudge {
   animation: auto-wa-pill-nudge 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-  will-change: transform, box-shadow, border-color;
 }
 
 .animate-wa-hand-gesture {
   animation: auto-wa-hand-gesture 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-  will-change: transform, filter;
   transform-origin: center right;
 }
 
 .animate-wa-button-zoom {
   animation: auto-wa-button-zoom 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-  will-change: transform, box-shadow;
 }
 
 .animate-wa-shimmer {

@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative bg-[#02050E] border-t border-[#D4AF37]/30 pt-20 pb-12 overflow-hidden w-full">
       {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_50%,transparent_75%)] blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_50%,transparent_75%)] pointer-events-none -z-10" />
 
       <ScrollReveal delay={0} className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">

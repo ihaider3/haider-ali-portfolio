@@ -47,8 +47,7 @@ export const FloatingWhatsApp: React.FC = () => {
             aria-label="Open MH Marketing AI Assistant"
             className="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#06122C] via-[#091E4A] to-[#03091A] border-2 border-[#D4AF37] hover:border-[#FFF4C2] flex items-center justify-center text-[#FFF4C2] shadow-[0_8px_30px_rgba(2,6,18,0.95),0_0_25px_rgba(212,175,55,0.4)] hover:shadow-[0_12px_40px_rgba(2,6,18,0.98),0_0_35px_rgba(212,175,55,0.7)] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer group"
           >
-            {/* Subtle Radiating Cyan/Gold Halo Pulse */}
-            <span className="absolute inset-0 rounded-full border border-[#D4AF37]/40 animate-ping opacity-30 pointer-events-none" />
+            {/* Subtle Gold Border */}
 
             {/* AI Icon */}
             <div className="relative z-10 flex items-center justify-center">
@@ -106,8 +105,7 @@ export const FloatingWhatsApp: React.FC = () => {
             aria-label="Chat on WhatsApp with Haider Ali (+92 331 2018 512)"
             className="relative w-13 h-13 sm:w-15 sm:h-15 rounded-full bg-[#25D366] hover:bg-[#20bd5a] flex items-center justify-center text-white shadow-[0_10px_28px_rgba(37,211,102,0.5),0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_14px_36px_rgba(37,211,102,0.75),0_6px_16px_rgba(0,0,0,0.5)] animate-wa-button-zoom active:scale-95 transition-all duration-300 focus:outline-none focus:ring-3 focus:ring-emerald-300 cursor-pointer"
           >
-            {/* Multi-tier Pulsing Ripple Waves */}
-            <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-35 pointer-events-none [animation-duration:2.6s]" />
+            {/* Crisp WhatsApp Floating Ring */}
 
             {/* REAL Pure White Official WhatsApp Brand Icon */}
             <div className="relative z-10 transition-transform group-hover/wa:scale-110 drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]">

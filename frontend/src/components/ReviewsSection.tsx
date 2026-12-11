@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
-  Star,
   MessageSquareQuote,
   ExternalLink,
   ShieldCheck,
@@ -204,14 +203,14 @@ export const ReviewsSection: React.FC = () => {
       className="py-16 sm:py-20 lg:py-24 relative overflow-hidden w-full"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 right-12 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_45%,transparent_70%)] blur-3xl pointer-events-none -z-10" />
+      <div className="hidden sm:block absolute top-1/2 right-12 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(212,175,55,0.08)_0%,rgba(30,64,175,0.12)_45%,transparent_70%)] pointer-events-none -z-10" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         {/* Section Header with Meta/Facebook Verified Credibility */}
         <ScrollReveal delay={0} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
             {/* Facebook Verified Pill Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20]/90 border border-[#D4AF37]/35 mb-4 backdrop-blur-md shadow-sm">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#050D20] border border-[#D4AF37]/35 mb-4 shadow-sm">
               <span className="w-5 h-5 flex items-center justify-center shrink-0">
                 <BrandIcon name="facebook" size={18} mode="authentic" />
               </span>
@@ -242,11 +241,9 @@ export const ReviewsSection: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-lg font-black text-white">5.0</span>
-                  <div className="flex items-center text-[#D4AF37]">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
-                    ))}
-                  </div>
+                  <span className="text-sm leading-none text-[#D4AF37] tracking-tight" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-300 font-medium">
                   100% recommendation rate • Official Facebook Page
@@ -333,11 +330,9 @@ export const ReviewsSection: React.FC = () => {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-0.5 text-[#D4AF37]">
-                            {[...Array(rev.rating || 5)].map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
-                            ))}
-                          </div>
+                          <span className="text-sm leading-none text-[#D4AF37] tracking-tight" aria-label={`${rev.rating || 5} out of 5 stars`}>
+                            {"★".repeat(rev.rating || 5)}
+                          </span>
                           <span className="w-6 h-6 flex items-center justify-center shrink-0">
                             <BrandIcon name="facebook" size={18} mode="authentic" />
                           </span>
@@ -423,7 +418,7 @@ export const ReviewsSection: React.FC = () => {
             href="https://www.facebook.com/mhmarketingglobal/reviews"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-12 p-4 rounded-2xl bg-[#040B1D]/90 border border-[#D4AF37]/30 hover:border-[#F3CF7A] transition-all text-center text-xs text-slate-300 max-w-2xl mx-auto flex items-center justify-center gap-2.5 backdrop-blur-md shadow-lg group block cursor-pointer"
+            className="mt-12 p-4 rounded-2xl bg-[#040B1D]/95 border border-[#D4AF37]/30 hover:border-[#F3CF7A] transition-all text-center text-xs text-slate-300 max-w-2xl mx-auto flex items-center justify-center gap-2.5 shadow-lg group block cursor-pointer"
           >
             <ThumbsUp className="w-4 h-4 text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <span className="group-hover:text-white transition-colors">
@@ -486,11 +481,9 @@ export const ReviewsSection: React.FC = () => {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-0.5 text-[#D4AF37]">
-                          {[...Array(rev.rating || 5)].map((_, i) => (
-                            <Star key={i} className="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]" />
-                          ))}
-                        </div>
+                        <span className="text-xs leading-none text-[#D4AF37] tracking-tight" aria-label={`${rev.rating || 5} out of 5 stars`}>
+                          {"★".repeat(rev.rating || 5)}
+                        </span>
                         <span className="text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1 font-semibold">
                           <ShieldCheck className="w-3 h-3" />
                           Verified
