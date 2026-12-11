@@ -33,12 +33,13 @@
     color-scheme: dark;
     background-color: var(--bg-primary);
     color: var(--text-primary);
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -568,7 +569,13 @@
   .animate-orbit-horizontal-counter,
   .animate-orbit-tilted,
   .animate-orbit-tilted-counter,
-  .animate-ambient-glow {
+  .animate-ambient-glow,
+  .animate-wa-pill-nudge,
+  .animate-wa-hand-gesture,
+  .animate-wa-button-zoom,
+  .animate-wa-shimmer,
+  .animate-pulse,
+  .animate-ping {
     animation: none !important;
   }
   .cinematic-reveal,

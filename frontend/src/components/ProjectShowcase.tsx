@@ -1,19 +1,24 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Eye, ArrowUpRight, ChevronLeft, ChevronRight, Star, Sparkles, Play, Pause } from "lucide-react";
+import { Eye, ArrowUpRight, ChevronLeft, ChevronRight, Star, Play, Pause } from "lucide-react";
 import { PROJECTS_LIST } from "../data/portfolioData";
 import { Project } from "../types";
-import { ProjectModal } from "./ProjectModal";
 import { BrandIcon } from "./BrandIcon";
 import { ScrollReveal } from "./ScrollReveal";
+
+const ProjectModal = dynamic(
+  () => import("./ProjectModal").then((mod) => mod.ProjectModal),
+  { ssr: false }
+);
 
 export const ProjectShowcase: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Responsive items-per-page calculation
@@ -87,7 +92,6 @@ export const ProjectShowcase: React.FC = () => {
   };
 
   const handleTouchEnd = () => {
-    setIsPaused(false);
     if (touchStartX.current === null || touchEndX.current === null) return;
     const distanceX = touchStartX.current - touchEndX.current;
     const distanceY = (touchStartY.current ?? 0) - (touchEndY.current ?? 0);
@@ -132,14 +136,12 @@ export const ProjectShowcase: React.FC = () => {
     isMouseDown.current = false;
     mouseStartX.current = null;
     mouseStartY.current = null;
-    setIsPaused(false);
   };
 
   const handleMouseLeave = () => {
     isMouseDown.current = false;
     mouseStartX.current = null;
     mouseStartY.current = null;
-    setIsPaused(false);
   };
 
   return (
@@ -162,32 +164,29 @@ export const ProjectShowcase: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFF4C2] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]"></span>
             </span>
-            <span className="text-xs sm:text-sm font-black tracking-[0.25em] metallic-gold-text uppercase">
-              PROJECTS
+            <span className="text-xs sm:text-sm font-black tracking-[0.2em] metallic-gold-text uppercase">
+              MARKETING PROJECTS
             </span>
             <span className="text-white/30">|</span>
             <span className="text-xs text-slate-200 font-bold tracking-wider uppercase">
-              Client Success &amp; Managed Brands
+              10 Managed Brands
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-[2.85rem] font-extrabold tracking-tight leading-tight whitespace-normal text-white">
             <span className="metallic-gold-heading">
-              PROVEN CLIENT PROJECTS &amp; MANAGED BRANDS
+              MANAGED BRANDS &amp; MARKETING PROJECTS
             </span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto font-medium">
-            A curated showcase of real businesses and verified pages I’ve managed, grown, and scaled.
+            Real businesses and verified pages I’ve managed and marketed across real estate, healthcare, beauty, and international campaigns.
           </p>
 
-          {/* Auto-Slide Indicator Pill */}
+          {/* Manual Slider Controls Hint */}
           <div className="inline-flex items-center gap-2 mt-4 px-3 py-1 rounded-full bg-[#050D24]/90 border border-[#D4AF37]/35 text-[11px] font-bold text-[#F3CF7A] shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#25D366]"></span>
-            </span>
-            <span>Auto-Rotating Every 3 Seconds</span>
-            <span className="text-slate-400 font-normal">| Hover to Pause</span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
+            <span>Interactive Brand Slider</span>
+            <span className="text-slate-400 font-normal">| Swipe or Use Arrows</span>
           </div>
         </ScrollReveal>
 
@@ -239,18 +238,17 @@ export const ProjectShowcase: React.FC = () => {
                           {/* Radiant Golden Glow Behind Medallion */}
                           <div className="absolute w-32 h-32 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.35)_0%,transparent_70%)] blur-xl pointer-events-none" />
 
-                          {/* UNIFORM CIRCULAR MEDALLION FRAME (User-Requested Uniform Geometry) */}
+                          {/* UNIFORM CIRCULAR MEDALLION FRAME */}
                           <div className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[2.5px] bg-gradient-to-tr from-[#D4AF37] via-[#FFF4C2] to-[#E5C06E] shadow-[0_0_25px_rgba(212,175,55,0.45)] group-hover:scale-108 transition-transform duration-300">
                             <div className="w-full h-full rounded-full bg-white flex items-center justify-center p-3 overflow-hidden shadow-inner">
-                              <div className="relative w-full h-full">
-                                <Image
-                                  src={project.logoFilename}
-                                  alt={project.logoAlt}
-                                  fill
-                                  sizes="(max-width: 640px) 120px, 140px"
-                                  className="object-contain filter contrast-105"
-                                />
-                              </div>
+                              <Image
+                                src={project.logoFilename}
+                                alt={project.logoAlt}
+                                width={128}
+                                height={128}
+                                sizes="(max-width: 640px) 112px, 128px"
+                                className="w-full h-full object-contain filter contrast-105"
+                              />
                             </div>
                           </div>
 

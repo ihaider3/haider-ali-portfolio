@@ -16,7 +16,7 @@ export interface ServiceDetailData {
   subtitle: string;
   shortDescription: string;
   imageSrc: string;
-  brandIcon: "meta" | "google-ads" | "instagram" | "facebook" | "whatsapp" | "photoshop" | "google" | "google-analytics";
+  brandIcon: "meta" | "google-ads" | "instagram" | "facebook" | "whatsapp" | "photoshop" | "google" | "google-analytics" | "nextjs" | "typescript" | "vercel" | "code";
   featureTags: string[];
   // Full details for Modal
   fullOverview: string;
@@ -82,10 +82,10 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <Image
             src={service.imageSrc}
             alt={service.title}
-            fill
+            width={800}
+            height={500}
             sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover object-center"
-            priority
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#03091E] via-[#03091E]/70 to-transparent pointer-events-none" />
 

@@ -12,6 +12,9 @@ ALLOWED_SERVICES = [
     "Content & Creative",
     "Analytics & Tracking",
     "E-commerce / Digital Growth",
+    "Website Development",
+    "Web Tools / Calculators",
+    "Website SEO & Speed Optimisation",
     "Other"
 ]
 

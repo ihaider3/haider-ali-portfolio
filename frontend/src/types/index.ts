@@ -7,6 +7,9 @@ export type ServiceCategory =
   | "Content & Creative"
   | "Analytics & Tracking"
   | "E-commerce / Digital Growth"
+  | "Website Development"
+  | "Web Tools / Calculators"
+  | "Website SEO & Speed Optimisation"
   | "Other";
 
 export interface Project {
@@ -23,6 +26,35 @@ export interface Project {
   gridType: "large" | "medium";
   featured: boolean;
   sourceStatus: string;
+}
+
+export interface WebProject {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  liveUrl: string;
+  displayUrl: string;
+  imageFilename: string;
+  imageAlt: string;
+  description: string;
+  highlights: string[];
+  techStack: string[];
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: "marketing" | "development" | "creative";
+  skills: string[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: "Marketing" | "Web Development" | "General";
 }
 
 export interface Certificate {

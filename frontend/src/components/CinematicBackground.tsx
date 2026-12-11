@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 
 export const CinematicBackground: React.FC = () => {
   const [mounted, setMounted] = useState(false);
@@ -18,30 +17,23 @@ export const CinematicBackground: React.FC = () => {
       {/* 01: Deep Midnight Sapphire Base Void */}
       <div className="absolute inset-0 bg-[#020612]" />
 
-      {/* 02: User-Selected High-Impact Cinematic Background with Specular Gold Lines & Digital Icons */}
-      <div className="absolute inset-0 opacity-80 sm:opacity-85 transition-opacity duration-700">
-        <Image
-          src="/images/portfolio-clean-bg.webp"
-          alt="MH Marketing Cinematic Ambient Background"
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-center"
-        />
-      </div>
+      {/* 02: High-Impact Cinematic Background via CSS background-image (non-blocking for Hero LCP) */}
+      <div
+        className="absolute inset-0 opacity-80 sm:opacity-85 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/portfolio-clean-bg.webp')" }}
+      />
 
-      {/* 03: Soft Dark-Blue Gradient & Vignette Overlay to Guarantee 100% Text & Card Legibility */}
+      {/* 03: Soft Dark-Blue Gradient & Vignette Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#020612]/75 via-[#020612]/35 to-[#020612]/85 mix-blend-multiply" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_30%,rgba(2,6,18,0.75)_95%)]" />
 
-      {/* 04: Dynamic Ambient Glow Flares (Responsive for Mobile Battery & GPU) */}
+      {/* 04: Dynamic Ambient Glow Flares */}
       <div className="absolute -top-[12%] left-1/4 w-[360px] sm:w-[750px] h-[360px] sm:h-[750px] rounded-full bg-[radial-gradient(circle,rgba(30,64,175,0.20)_0%,transparent_70%)] blur-[50px] sm:blur-[100px]" />
       <div className="absolute top-[35%] -right-[8%] w-[320px] sm:w-[650px] h-[320px] sm:h-[650px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] blur-[45px] sm:blur-[95px]" />
       <div className="hidden sm:block absolute top-[70%] -left-[8%] w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle,rgba(30,64,175,0.18)_0%,transparent_70%)] blur-[110px]" />
       <div className="hidden sm:block absolute -bottom-[8%] right-1/4 w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] blur-[120px]" />
 
-      {/* 05: Subtle Gold Particle Shimmer (Hydration-safe client render) */}
+      {/* 05: Subtle Gold Particle Shimmer */}
       {mounted && (
         <div className="absolute inset-0 opacity-45">
           {[

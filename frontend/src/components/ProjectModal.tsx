@@ -69,9 +69,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <Image
               src={project.logoFilename}
               alt={project.logoAlt}
-              fill
+              width={80}
+              height={80}
               sizes="80px"
-              className="object-contain p-1.5"
+              className="w-full h-full object-contain p-1"
             />
           </div>
 

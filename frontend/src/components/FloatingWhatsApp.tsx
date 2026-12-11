@@ -1,24 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Sparkles, MessageCircle, ArrowRight } from "lucide-react";
+import React, { useState } from "react";
+import dynamic from "next/dynamic";
+import { Sparkles } from "lucide-react";
 import { BrandIcon } from "./BrandIcon";
 import { OWNER_INFO } from "../data/portfolioData";
-import { AiAssistantModal } from "./AiAssistantModal";
+
+const AiAssistantModal = dynamic(
+  () => import("./AiAssistantModal").then((mod) => mod.AiAssistantModal),
+  { ssr: false }
+);
 
 export const FloatingWhatsApp: React.FC = () => {
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [showWaTooltip, setShowWaTooltip] = useState(false);
   const [showAiTooltip, setShowAiTooltip] = useState(false);
-  const [hasAnimatedEntry, setHasAnimatedEntry] = useState(false);
-
-  useEffect(() => {
-    // Show gentle attention badge after 2.5 seconds
-    const timer = setTimeout(() => {
-      setHasAnimatedEntry(true);
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <>
@@ -124,8 +120,8 @@ export const FloatingWhatsApp: React.FC = () => {
         </div>
       </div>
 
-      {/* AI Assistant Chat Modal Window */}
-      <AiAssistantModal isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
+      {/* AI Assistant Chat Modal Window (Lazy loaded on open) */}
+      {isAiOpen && <AiAssistantModal isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />}
     </>
   );
 };

@@ -19,7 +19,7 @@ import { ScrollReveal } from "./ScrollReveal";
 
 export const ReviewsSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const [visibleCount, setVisibleCount] = useState(3);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [showAllModal, setShowAllModal] = useState(false);
@@ -136,7 +136,6 @@ export const ReviewsSection: React.FC = () => {
   };
 
   const handleTouchEnd = () => {
-    setIsPaused(false);
     if (touchStartX.current === null || touchEndX.current === null) return;
     const distanceX = touchStartX.current - touchEndX.current;
     const distanceY = (touchStartY.current ?? 0) - (touchEndY.current ?? 0);
@@ -181,14 +180,12 @@ export const ReviewsSection: React.FC = () => {
     isMouseDown.current = false;
     mouseStartX.current = null;
     mouseStartY.current = null;
-    setIsPaused(false);
   };
 
   const handleMouseLeave = () => {
     isMouseDown.current = false;
     mouseStartX.current = null;
     mouseStartY.current = null;
-    setIsPaused(false);
   };
 
   const handleCategoryChange = (cat: string) => {

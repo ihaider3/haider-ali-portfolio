@@ -7,11 +7,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { CinematicBackground } from "@/components/CinematicBackground";
-import { LogoAnimationIntro } from "@/components/LogoAnimationIntro";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
   display: "swap"
 });
@@ -27,37 +26,34 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Haider Ali | Digital Marketing Expert | MH Marketing",
+    default: "Haider Ali | Digital Marketing & Web Development | MH Marketing",
     template: "%s | MH Marketing"
   },
   description:
-    "Haider Ali is an accredited Digital Marketing Expert with 5+ years of verified results in Meta Ads, Google Ads, SEO, Social Media Management, and High-ROI Lead Generation across Pakistan, UK, USA, UAE & Saudi Arabia.",
+    "Haider Ali (MH Marketing, Islamabad) — Digital Marketing expert (5+ years: Meta Ads, Google Ads, SEO, Social Media Management, Lead Generation) & Web Developer (1 year: Next.js, TypeScript, business websites & custom web tools) serving Pakistan, UK, USA, UAE & Saudi Arabia.",
   keywords: [
-    "Digital Marketing Expert",
-    "Digital Marketing Expert Pakistan",
-    "Digital Marketing Islamabad",
-    "Haider Ali Digital Marketing",
+    "Haider Ali",
     "MH Marketing",
-    "Facebook Ads Expert Pakistan",
+    "Digital Marketing and Web Development",
+    "Digital Marketing Expert Islamabad",
+    "Web Developer Islamabad",
+    "Next.js Developer Pakistan",
     "Meta Ads Specialist",
-    "Instagram Marketing Pakistan",
     "Google Ads Expert",
     "SEO Expert Pakistan",
-    "Lead Generation Specialist",
     "Social Media Management Pakistan",
-    "Digital Marketing Consultant UAE",
-    "E-commerce Growth Marketing",
-    "Paid Ads ROI Specialist",
-    "Digital Growth Consultant",
-    "Meta Pixel CAPI Expert",
-    "Performance Marketing Specialist"
+    "Business Website Development",
+    "Custom Web Tools and Calculators",
+    "CalculationHub",
+    "Easy Invoice Tools",
+    "Lead Generation Specialist"
   ],
-  authors: [{ name: "Haider Ali", url: "https://mhmarketing.vercel.app" }],
+  authors: [{ name: "Haider Ali", url: "https://mhmarketing.vercel.app/" }],
   creator: "Haider Ali",
   publisher: "MH Marketing",
   applicationName: "MH Marketing Portfolio",
   generator: "Next.js",
-  category: "Digital Marketing",
+  category: "Digital Marketing & Web Development",
   formatDetection: {
     email: false,
     address: false,
@@ -65,10 +61,10 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://mhmarketing.vercel.app"),
   alternates: {
-    canonical: "https://mhmarketing.vercel.app",
+    canonical: "https://mhmarketing.vercel.app/",
     languages: {
-      "en-US": "https://mhmarketing.vercel.app",
-      "ur-PK": "https://mhmarketing.vercel.app"
+      "en-US": "https://mhmarketing.vercel.app/",
+      "ur-PK": "https://mhmarketing.vercel.app/"
     }
   },
   robots: {
@@ -85,10 +81,10 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Haider Ali | Digital Marketing Expert | MH Marketing",
+    title: "Haider Ali | Digital Marketing & Web Development | MH Marketing",
     description:
-      "Turning online attention into measurable business growth. Meta Ads, Google Ads, SEO, and High-ROI Lead Generation across Pakistan, UK, USA, UAE & Saudi Arabia.",
-    url: "https://mhmarketing.vercel.app",
+      "Digital Marketing (5+ years) & Web Development (1 year) by Haider Ali — MH Marketing, Islamabad. Meta Ads, Google Ads, SEO, business websites & live web tools across Pakistan, UK, USA, UAE & Saudi Arabia.",
+    url: "https://mhmarketing.vercel.app/",
     siteName: "MH Marketing",
     locale: "en_US",
     type: "website",
@@ -98,7 +94,7 @@ export const metadata: Metadata = {
         secureUrl: "https://mhmarketing.vercel.app/images/og-logo.png?v=logo-v5",
         width: 1200,
         height: 630,
-        alt: "MH Marketing — Haider Ali Digital Marketing Expert Official Logo",
+        alt: "MH Marketing — Haider Ali Digital Marketing & Web Development",
         type: "image/png"
       },
       {
@@ -113,9 +109,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Haider Ali | Digital Marketing Expert | MH Marketing",
+    title: "Haider Ali | Digital Marketing & Web Development | MH Marketing",
     description:
-      "Turning online attention into measurable business growth. Meta Ads, Google Ads, SEO, and High-ROI Lead Generation across Pakistan, UK, USA, UAE & Saudi Arabia.",
+      "Digital Marketing (5+ years) & Web Development (1 year) by Haider Ali — MH Marketing, Islamabad. Websites, web tools, Meta Ads, Google Ads & SEO.",
     images: ["https://mhmarketing.vercel.app/images/og-logo.png?v=logo-v5"],
     creator: "@mhmarketingglobal"
   },
@@ -153,11 +149,6 @@ export default function RootLayout({
         <link rel="image_src" href="https://mhmarketing.vercel.app/images/og-logo.png?v=logo-v5" />
         <link rel="icon" href="/images/logo/mh-marketing-32.png" type="image/png" />
         <link rel="apple-touch-icon" href="/images/logo/mh-marketing-192.png" />
-        <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-        <meta httpEquiv="Pragma" content="no-cache" />
-        <meta httpEquiv="Expires" content="0" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body
         className="font-sans bg-[#020612] text-white selection:bg-[#D4AF37]/35 selection:text-white min-h-screen flex flex-col antialiased relative"
@@ -174,7 +165,6 @@ export default function RootLayout({
         </div>
         <Footer />
         <FloatingWhatsApp />
-        <LogoAnimationIntro />
       </body>
     </html>
   );

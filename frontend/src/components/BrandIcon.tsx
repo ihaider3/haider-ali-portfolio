@@ -21,7 +21,11 @@ interface BrandIconProps {
     | "phone"
     | "photoshop"
     | "illustrator"
-    | "premiere";
+    | "premiere"
+    | "nextjs"
+    | "typescript"
+    | "vercel"
+    | "code";
   className?: string;
   size?: number;
   mode?: "authentic" | "monochrome" | "gold";
@@ -470,6 +474,79 @@ export const BrandIcon: React.FC<BrandIconProps> = ({
           >
             Pr
           </text>
+        </svg>
+      );
+
+    case "nextjs":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          className={className}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="12" cy="12" r="11" fill="#080C18" stroke="#FFFFFF" strokeWidth="1.2" />
+          <path d="M8.5 16.5V7.5l8.8 11.4" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.5 7.5v5.8" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "typescript":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          className={className}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="24" height="24" rx="5" fill="#3178C6" />
+          <text
+            x="12.5"
+            y="17"
+            fill="#FFFFFF"
+            fontSize="11"
+            fontWeight="900"
+            fontFamily="Inter, system-ui, -apple-system, sans-serif"
+            textAnchor="middle"
+          >
+            TS
+          </text>
+        </svg>
+      );
+
+    case "vercel":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          className={className}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 3L22 20H2L12 3z" fill={mode === "gold" ? "#D4AF37" : "#FFFFFF"} />
+        </svg>
+      );
+
+    case "code":
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={mode === "gold" ? "#D4AF37" : "#38BDF8"}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
         </svg>
       );
 

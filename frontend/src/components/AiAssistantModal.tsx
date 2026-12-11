@@ -25,8 +25,8 @@ interface Message {
 
 const QUICK_PROMPTS = [
   { label: "👤 Who is Haider Ali?", text: "Haider Ali kaun hain aur unka experience kya hai?" },
+  { label: "💻 Website & Web Tools", text: "Kya aap websites aur custom web tools bhi banate hain?" },
   { label: "🚀 How to start Meta Ads?", text: "Facebook aur Instagram Ads start karne ke liye mujhe kya provide karna hoga?" },
-  { label: "💰 Pricing & Packages", text: "Aapke marketing packages aur pricing kya hai?" },
   { label: "🎯 Services Offered", text: "MH Marketing kaun kaun si services provide karta hai?" }
 ];
 

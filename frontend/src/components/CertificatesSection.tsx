@@ -1,12 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Award, Calendar, Hash, ZoomIn, CheckCircle, ExternalLink, Sparkles } from "lucide-react";
+import { Award, Calendar, Hash, ZoomIn, CheckCircle, ExternalLink } from "lucide-react";
 import { CERTIFICATES_LIST } from "../data/portfolioData";
-import { CertificateLightbox } from "./CertificateLightbox";
 import { Certificate } from "../types";
 import { ScrollReveal } from "./ScrollReveal";
+
+const CertificateLightbox = dynamic(
+  () => import("./CertificateLightbox").then((mod) => mod.CertificateLightbox),
+  { ssr: false }
+);
 
 export const CertificatesSection: React.FC = () => {
   const [selectedCertIndex, setSelectedCertIndex] = useState<number | null>(null);
@@ -153,13 +158,14 @@ const LargeCertificateCard: React.FC<CertCardProps> = ({ cert, onOpen }) => {
           onClick={onOpen}
           className="lg:col-span-6 relative w-full aspect-[16/10] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-[#02050E] border-2 border-[#D4AF37]/45 cursor-pointer shadow-[0_12px_30px_rgba(0,0,0,0.85)] group/img p-2 flex items-center justify-center"
         >
-          <div className="relative w-full h-full">
+          <div className="w-full h-full flex items-center justify-center">
             <Image
               src={cert.imageFilename}
               alt={cert.imageAlt}
-              fill
+              width={640}
+              height={420}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain rounded-xl transition-transform duration-500 group-hover/img:scale-[1.02]"
+              className="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover/img:scale-[1.02]"
             />
           </div>
 
@@ -279,13 +285,14 @@ const MediumCertificateCard: React.FC<CertCardProps> = ({ cert, onOpen }) => {
           onClick={onOpen}
           className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-[#02050E] border-2 border-[#D4AF37]/35 cursor-pointer shadow-[0_10px_25px_rgba(0,0,0,0.85)] mb-4 group/img p-2 flex items-center justify-center"
         >
-          <div className="relative w-full h-full">
+          <div className="w-full h-full flex items-center justify-center">
             <Image
               src={cert.imageFilename}
               alt={cert.imageAlt}
-              fill
+              width={640}
+              height={400}
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain rounded-xl transition-transform duration-500 group-hover/img:scale-[1.02]"
+              className="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover/img:scale-[1.02]"
             />
           </div>
 

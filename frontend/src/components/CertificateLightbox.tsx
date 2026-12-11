@@ -107,10 +107,10 @@ export const CertificateLightbox: React.FC<CertificateLightboxProps> = ({
           <Image
             src={certificate.imageFilename}
             alt={certificate.imageAlt}
-            fill
+            width={1000}
+            height={700}
             sizes="(max-width: 1024px) 100vw, 1000px"
-            className="object-contain"
-            priority
+            className="max-h-full w-auto h-auto object-contain"
           />
         </div>
 

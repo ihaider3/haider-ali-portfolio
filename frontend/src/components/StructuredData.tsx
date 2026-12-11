@@ -1,5 +1,5 @@
 import React from "react";
-import { OWNER_INFO } from "../data/portfolioData";
+import { OWNER_INFO, FAQ_LIST } from "../data/portfolioData";
 
 export const StructuredData: React.FC = () => {
   const jsonLd = {
@@ -9,12 +9,16 @@ export const StructuredData: React.FC = () => {
         "@type": "Person",
         "@id": "https://mhmarketing.vercel.app/#person",
         "name": OWNER_INFO.name,
-        "jobTitle": OWNER_INFO.title,
+        "jobTitle": "Digital Marketing & Web Development Professional",
         "description": OWNER_INFO.bioShort,
         "telephone": OWNER_INFO.phoneClean,
         "email": OWNER_INFO.email,
-        "url": "https://mhmarketing.vercel.app",
-        "image": "https://mhmarketing.vercel.app/images/profile/haider-ali.png",
+        "url": "https://mhmarketing.vercel.app/",
+        "image": "https://mhmarketing.vercel.app/images/profile/haider-portrait.webp",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Virtual University of Pakistan"
+        },
         "sameAs": [
           OWNER_INFO.socials.facebook,
           OWNER_INFO.socials.instagram,
@@ -32,8 +36,19 @@ export const StructuredData: React.FC = () => {
           "Lead Generation",
           "Social Media Management",
           "Content Strategy",
-          "Conversion Rate Optimization (CRO)",
-          "E-Commerce Growth Marketing"
+          "Analytics & Tracking",
+          "Web Development",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Python",
+          "HTML/CSS",
+          "Tailwind CSS",
+          "WordPress",
+          "Vercel",
+          "Web Tools & Calculators",
+          "Website Speed & SEO Optimisation"
         ],
         "worksFor": {
           "@id": "https://mhmarketing.vercel.app/#organization"
@@ -49,10 +64,10 @@ export const StructuredData: React.FC = () => {
         "@type": "ProfessionalService",
         "@id": "https://mhmarketing.vercel.app/#organization",
         "name": OWNER_INFO.brandName,
-        "url": "https://mhmarketing.vercel.app",
-        "logo": "https://mhmarketing.vercel.app/images/logo/mh-marketing.png",
+        "url": "https://mhmarketing.vercel.app/",
+        "logo": "https://mhmarketing.vercel.app/images/logo/mh-marketing-512.png",
         "image": "https://mhmarketing.vercel.app/images/og-logo.png?v=logo-v5",
-        "description": "High-impact digital marketing services helping businesses scale across Pakistan, UK, USA, UAE, and Saudi Arabia.",
+        "description": "Digital Marketing and Web Development services by Haider Ali (MH Marketing, Islamabad) serving Pakistan, UK, USA, UAE, and Saudi Arabia.",
         "telephone": OWNER_INFO.phoneClean,
         "email": OWNER_INFO.email,
         "priceRange": "$$",
@@ -75,26 +90,19 @@ export const StructuredData: React.FC = () => {
           { "@type": "Country", "name": "United Arab Emirates" },
           { "@type": "Country", "name": "Saudi Arabia" }
         ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "reviewCount": "32",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
         "founder": {
           "@id": "https://mhmarketing.vercel.app/#person"
         },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Digital Marketing Solutions",
+          "name": "Digital Marketing & Web Development Services",
           "itemListElement": [
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
                 "name": "Social Media Management",
-                "description": "Cross-platform organic and paid social growth on Meta, TikTok, and LinkedIn."
+                "description": "Page management, content planning, and audience engagement across Meta and social channels."
               }
             },
             {
@@ -102,7 +110,7 @@ export const StructuredData: React.FC = () => {
               "itemOffered": {
                 "@type": "Service",
                 "name": "Meta Advertising (Facebook & Instagram Ads)",
-                "description": "High-ROAS paid campaign setup, audience segmentation, and continuous creative testing."
+                "description": "Targeted Facebook & Instagram ad campaign setup, audience segmentation, and creative testing."
               }
             },
             {
@@ -110,7 +118,7 @@ export const StructuredData: React.FC = () => {
               "itemOffered": {
                 "@type": "Service",
                 "name": "Google Ads & PPC Search Campaigns",
-                "description": "High-intent buyer keyword targeting, smart bidding, and conversion tracking."
+                "description": "High-intent keyword targeting, Search campaigns, and conversion tracking."
               }
             },
             {
@@ -118,15 +126,39 @@ export const StructuredData: React.FC = () => {
               "itemOffered": {
                 "@type": "Service",
                 "name": "Search Engine Optimization (SEO)",
-                "description": "On-page optimization, technical audit, and local SEO for lasting search rankings."
+                "description": "On-page optimization, technical SEO, and local search visibility."
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "High-Intent Lead Generation",
-                "description": "Sales funnel construction connecting advertising directly to qualified WhatsApp leads."
+                "name": "Lead Generation",
+                "description": "Lead capture funnels connecting ads to landing pages and direct WhatsApp inquiries."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Website Development",
+                "description": "Business websites, company profiles, and conversion-ready landing pages."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Web Tools & Calculators",
+                "description": "Custom online tools, financial calculators, and invoice/document generators."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Website SEO & Speed Optimisation",
+                "description": "Mobile speed tuning, WebP/AVIF image optimisation, metadata, and structured schema."
               }
             }
           ]
@@ -142,9 +174,9 @@ export const StructuredData: React.FC = () => {
       {
         "@type": "WebSite",
         "@id": "https://mhmarketing.vercel.app/#website",
-        "url": "https://mhmarketing.vercel.app",
-        "name": "MH Marketing — Haider Ali Digital Marketing Portfolio",
-        "description": "Explore verified digital marketing case studies, certificates, and reviews by Haider Ali.",
+        "url": "https://mhmarketing.vercel.app/",
+        "name": "MH Marketing — Haider Ali Digital Marketing & Web Development Portfolio",
+        "description": "Digital Marketing & Web Development portfolio of Haider Ali (MH Marketing, Islamabad).",
         "publisher": {
           "@id": "https://mhmarketing.vercel.app/#organization"
         },
@@ -153,40 +185,14 @@ export const StructuredData: React.FC = () => {
       {
         "@type": "FAQPage",
         "@id": "https://mhmarketing.vercel.app/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What services does Haider Ali (MH Marketing) specialize in?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Haider Ali specializes in Meta Ads (Facebook & Instagram), Google Search & Display Ads, Search Engine Optimization (SEO), Social Media Management, Creative Ad Strategy, and Direct-to-WhatsApp Lead Generation Funnels."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which countries and markets does Haider Ali serve?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Haider Ali manages multi-platform digital marketing campaigns for commercial businesses across Pakistan, United Kingdom (UK), United States (USA), Dubai / UAE, and Saudi Arabia (KSA)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much experience does Haider Ali have in digital marketing?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Haider Ali brings over 5+ years of verified digital marketing expertise managing active commercial pages, high-ROAS paid advertising budgets, and scalable lead pipelines."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I contact Haider Ali for an instant marketing consultation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can reach Haider Ali directly on WhatsApp at +92 331 2018 512, via email at mhmarketing04@gmail.com, or through the instant project inquiry form on his portfolio."
-            }
+        "mainEntity": FAQ_LIST.map((item) => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer
           }
-        ]
+        }))
       }
     ]
   };

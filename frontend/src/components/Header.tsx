@@ -13,37 +13,45 @@ export const Header: React.FC = () => {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+    let ticking = false;
+    const sections = ["hero", "about", "services", "projects", "web-projects", "skills", "certificates", "reviews", "faq", "contact"];
 
-      const sections = ["hero", "about", "services", "projects", "certificates", "reviews", "contact"];
+    const updateActive = () => {
+      setIsScrolled(window.scrollY > 15);
       let currentActive = "hero";
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
           const rect = el.getBoundingClientRect();
-          // Section is active if its top is near header (<= 260px) and bottom is still visible (> 100px)
           if (rect.top <= 260 && rect.bottom > 100) {
             currentActive = sectionId;
           }
         }
       }
       setActiveSection(currentActive);
+      ticking = false;
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#hero", id: "hero" },
     { name: "About", href: "#about", id: "about" },
     { name: "Services", href: "#services", id: "services" },
-    { name: "Projects", href: "#projects", id: "projects" },
+    { name: "Marketing Projects", href: "#projects", id: "projects" },
+    { name: "Web Projects", href: "#web-projects", id: "web-projects" },
+    { name: "Skills", href: "#skills", id: "skills" },
     { name: "Certificates", href: "#certificates", id: "certificates" },
-    { name: "Reviews", href: "#reviews", id: "reviews" },
     { name: "Contact", href: "#contact", id: "contact" }
   ];
 
@@ -62,25 +70,25 @@ export const Header: React.FC = () => {
             href="#hero"
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl p-1"
           >
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#D4AF37]/50 shadow-[0_0_15px_rgba(212,175,55,0.25)] group-hover:border-[#FFF4C2] transition-all duration-300">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-[#D4AF37]/50 shadow-[0_0_15px_rgba(212,175,55,0.25)] group-hover:border-[#FFF4C2] transition-all duration-300 shrink-0">
               <Image
-                src="/images/logo/mh-marketing.png"
+                src="/images/logo/mh-marketing-header.webp"
                 alt="MH Marketing Official Logo"
-                fill
+                width={44}
+                height={44}
                 sizes="44px"
-                priority
-                className="object-contain"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg tracking-wider metallic-gold-heading leading-none">
+              <span className="font-extrabold text-sm sm:text-base xl:text-lg tracking-wider metallic-gold-heading leading-none whitespace-nowrap">
                 MH MARKETING
               </span>
             </div>
           </Link>
 
           {/* Navigation in Center (Desktop) */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5 bg-[#050D24]/85 backdrop-blur-xl px-3.5 py-1 rounded-full border border-[#D4AF37]/25 shadow-md">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 bg-[#050D24]/85 backdrop-blur-xl px-3 py-1 rounded-full border border-[#D4AF37]/25 shadow-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -88,7 +96,7 @@ export const Header: React.FC = () => {
                   key={link.id}
                   href={link.href}
                   onClick={() => setActiveSection(link.id)}
-                  className={`px-3 py-1 text-xs xl:text-sm font-semibold rounded-full transition-all duration-200 ${
+                  className={`px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? "text-[#020612] bg-gradient-to-r from-[#F3CF7A] to-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                       : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -123,6 +131,15 @@ export const Header: React.FC = () => {
               <BrandIcon name="whatsapp" size={15} />
               <span>WhatsApp</span>
             </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle Navigation Menu"
+              className="hidden sm:flex lg:hidden p-2 rounded-xl bg-[#050D24] border border-[#D4AF37]/40 text-white hover:text-[#F3CF7A] focus:outline-none cursor-pointer min-w-[40px] min-h-[40px] items-center justify-center"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
 
           {/* Mobile CTAs & Hamburger Toggle */}
@@ -152,7 +169,7 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle Navigation Menu"
-              className="p-1.5 rounded-xl bg-[#050D24] border border-[#D4AF37]/40 text-white hover:text-[#F3CF7A] focus:outline-none cursor-pointer"
+              className="p-2 rounded-xl bg-[#050D24] border border-[#D4AF37]/40 text-white hover:text-[#F3CF7A] focus:outline-none cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -162,7 +179,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden fixed inset-x-0 top-[60px] bg-[#020614]/98 backdrop-blur-2xl border-b border-[#D4AF37]/30 px-6 py-6 shadow-2xl transition-all">
+        <div className="lg:hidden fixed inset-x-0 top-[60px] bg-[#020614]/98 backdrop-blur-2xl border-b border-[#D4AF37]/30 px-6 py-6 shadow-2xl transition-all max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <Link

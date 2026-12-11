@@ -1,18 +1,26 @@
-import { Project, Certificate, Review, ServiceItem } from "../types";
+import { Project, Certificate, Review, ServiceItem, WebProject, SkillGroup, FaqItem } from "../types";
 
 export const OWNER_INFO = {
   name: "Haider Ali",
-  title: "Digital Marketing Expert",
+  title: "Digital Marketing & Web Development Professional",
   brandName: "MH Marketing",
-  headline: "DIGITAL MARKETING THAT TURNS ATTENTION INTO GROWTH.",
-  bioShort: "I’m Haider Ali, a Digital Marketing Expert helping businesses build stronger digital presence, reach the right audience and turn online attention into meaningful opportunities.",
-  bioLong: "I’m Haider Ali, a Digital Marketing Expert with 5+ years of experience in digital marketing. I work across social media management, paid advertising, content strategy, lead generation, SEO and digital growth.\n\nOver the years, I have managed multiple pages and marketing projects for businesses connected with Pakistan and international markets including the UK, USA, Dubai/UAE and Saudi Arabia.\n\nMy approach combines creative content with practical marketing strategy — understanding the audience, building the right message, managing platforms consistently and using data to improve decisions.",
-  experience: "5+ Years",
+  headline: "DIGITAL MARKETING THAT GROWS BRANDS & WEBSITES BUILT FOR REAL BUSINESSES.",
+  bioShort: "I’m Haider Ali — Digital Marketing expert (5+ years) and Web Developer (1 year) based in Islamabad, Pakistan. I help businesses reach the right audience through Meta Ads, Google Ads & SEO, and build the websites, landing pages, and web tools that turn traffic into results.",
+  bioLong: "Haider Ali is a Digital Marketing expert (5+ years) who also builds websites and web tools (1 year). He does not only run ads — he builds the websites, landing pages and tools that ads send traffic to, so marketing and development work together.\n\nOver the years, I have managed multiple pages and digital marketing projects for businesses across Pakistan and international markets including the UK, USA, Dubai/UAE and Saudi Arabia, while actively building live websites and web applications.\n\nEducation: BSCS in progress, Virtual University of Pakistan (4th semester).",
+  experience: "5+ Years Digital Marketing",
+  webExperience: "1 Year Web Development",
+  education: "BSCS in progress, Virtual University of Pakistan (4th semester)",
   phone: "+92 331 2018 512",
   phoneClean: "+923312018512",
   whatsappUrl: "https://wa.me/923312018512",
   email: "mhmarketing04@gmail.com",
   location: "Islamabad, Pakistan",
+  heroBadges: [
+    "5+ Years Digital Marketing",
+    "Web Developer — Live Products",
+    "International Markets (UK, USA, UAE)",
+    "Islamabad, Pakistan"
+  ],
   socials: {
     facebook: "https://www.facebook.com/mhmarketingglobal",
     instagram: "https://www.instagram.com/mhmarketingglobal/",
@@ -23,10 +31,10 @@ export const OWNER_INFO = {
     email: "mailto:mhmarketing04@gmail.com"
   },
   stats: [
-    { label: "Years Experience", value: "5+" },
-    { label: "Pages & Projects", value: "Multiple Managed" },
-    { label: "Target Markets", value: "Pakistan • UK • USA • UAE • KSA" },
-    { label: "Execution Focus", value: "Multi-Platform Growth" }
+    { label: "Digital Marketing", value: "5+ Years" },
+    { label: "Web Development", value: "1 Year • Live" },
+    { label: "Target Markets", value: "PK • UK • USA • UAE • KSA" },
+    { label: "Education", value: "BSCS (4th Sem)" }
   ],
   markets: [
     { code: "PK", name: "Pakistan", flag: "🇵🇰" },
@@ -151,7 +159,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Decent Corporation",
     category: "Real Estate / Property Marketing",
     facebookUrl: "https://www.facebook.com/decentcorporationproperty/",
-    logoFilename: "/images/logo/decent-corporation.jpg",
+    logoFilename: "/images/logo/decent-corporation.webp",
     logoAlt: "Decent Corporation Property Marketing Official Logo",
     description: "Comprehensive property marketing and digital page management for Decent Corporation, building audience reach, active client inquiries, and visual real estate campaigns.",
     services: ["Social Media Management", "Meta Advertising", "Property Lead Generation", "Content Strategy"],
@@ -166,7 +174,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Islamabad Aesthetic & Dental Clinic",
     category: "Healthcare / Aesthetic & Dental",
     facebookUrl: "https://www.facebook.com/iadclinic",
-    logoFilename: "/images/logo/iadclinic.jpg",
+    logoFilename: "/images/logo/iadclinic.webp",
     logoAlt: "Islamabad Aesthetic & Dental Clinic Official Logo",
     description: "Digital presence, patient engagement, and aesthetic treatment awareness campaigns focused on Islamabad and surrounding healthcare audiences.",
     services: ["Healthcare Social Media", "Local Patient Outreach", "Creative Direction", "Page Optimization"],
@@ -181,7 +189,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Islamabad Investment",
     category: "Real Estate / Investment Marketing",
     facebookUrl: "https://www.facebook.com/islamabadinvestment01",
-    logoFilename: "/images/logo/islamabad-investment.jpg",
+    logoFilename: "/images/logo/islamabad-investment.webp",
     logoAlt: "Islamabad Investment Official Logo",
     description: "Targeted real estate investment awareness, high-ticket investor outreach, and digital brand management in the capital region.",
     services: ["Investment Campaigning", "Social Media Management", "Lead Flows", "Audience Targeting"],
@@ -196,7 +204,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "ISB Investment",
     category: "Real Estate / Investment Marketing",
     facebookUrl: "https://www.facebook.com/profile.php?id=61552389764281",
-    logoFilename: "/images/logo/isb-investment.jpg",
+    logoFilename: "/images/logo/isb-investment.webp",
     logoAlt: "ISB Investment Official Logo",
     description: "Commercial and residential investment property promotion connecting prospective investors with prime Islamabad real estate developments.",
     services: ["Meta Advertising", "Digital Lead Acquisition", "Community Management"],
@@ -211,7 +219,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Essens Outlet",
     category: "Beauty / Cosmetics / E-commerce",
     facebookUrl: "https://www.facebook.com/essensoutlet.pk",
-    logoFilename: "/images/logo/essens-outlet.jpg",
+    logoFilename: "/images/logo/essens-outlet.webp",
     logoAlt: "Essens Outlet Official Logo",
     description: "Direct-to-consumer beauty & fragrance marketing, online customer acquisition, and brand engagement for luxury-inspired cosmetics in Pakistan.",
     services: ["E-commerce Marketing", "Product Catalog Promotion", "Meta Ads", "Conversion Strategy"],
@@ -226,7 +234,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Decent Marketing",
     category: "Marketing / Digital Presence",
     facebookUrl: "https://www.facebook.com/profile.php?id=61580871001681",
-    logoFilename: "/images/logo/decent-marketing.jpg",
+    logoFilename: "/images/logo/decent-marketing.webp",
     logoAlt: "Decent Marketing Official Logo",
     description: "Digital brand growth and commercial campaign positioning tailored for cross-industry promotional outreach.",
     services: ["Brand Positioning", "Digital Page Management", "Creative Campaigns"],
@@ -241,7 +249,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Dubai Project",
     category: "Dubai / International Marketing",
     facebookUrl: "https://www.facebook.com/profile.php?id=61589834880748",
-    logoFilename: "/images/logo/Dubai.jpg",
+    logoFilename: "/images/logo/dubai.webp",
     logoAlt: "Dubai Project Official Logo",
     description: "Strategic GCC/Dubai market outreach focused on overseas investors, international buyers, and tailored cross-border marketing.",
     services: ["International Campaign Strategy", "UAE Market Targeting", "Paid Advertising", "Lead Qualification"],
@@ -256,7 +264,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Swim Zenn Farmhouses",
     category: "Real Estate / Farmhouses",
     facebookUrl: "https://www.facebook.com/swimzennfarmhouses/",
-    logoFilename: "/images/logo/swim-zim.jpg",
+    logoFilename: "/images/logo/swim-zim.webp",
     logoAlt: "Swim Zenn Farmhouses Official Logo",
     description: "Luxury farmhouse and leisure property marketing, showcasing upscale retreat living and scenic recreational farm spaces.",
     services: ["Visual Media Strategy", "Recreational Real Estate Marketing", "Social Media Outreach"],
@@ -271,7 +279,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Apna Studio",
     category: "Creative / Business Page",
     facebookUrl: "https://www.facebook.com/profile.php?id=61582634679829",
-    logoFilename: "/images/logo/apna-studio.jpg",
+    logoFilename: "/images/logo/apna-studio.webp",
     logoAlt: "Apna Studio Official Logo",
     description: "Showcasing studio productions, creative services, and brand photography/videography to commercial clients.",
     services: ["Creative Studio Promotion", "Media Production Outreach", "Visual Branding"],
@@ -286,7 +294,7 @@ export const PROJECTS_LIST: Project[] = [
     title: "Essens",
     category: "Beauty / Cosmetics",
     facebookUrl: "https://www.facebook.com/profile.php?id=61587409582188",
-    logoFilename: "/images/logo/Essens.jpg",
+    logoFilename: "/images/logo/essens.webp",
     logoAlt: "Essens Official Logo",
     description: "Cosmetics brand presence, lifestyle product marketing, and consistent customer conversation management.",
     services: ["Social Media Management", "Beauty Brand Building", "Customer Inquiries"],
@@ -307,7 +315,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     program: "DigiSkills Training Program DSTP3.0-Batch-03 Apr 2026-Jul 2026",
     credentialId: "9XJ2R6SMK",
     verificationUrl: "https://digiskills.pk/verify",
-    imageFilename: "/images/certificate/cert-digiskills-digital-marketing.jpg",
+    imageFilename: "/images/certificate/cert-digiskills-digital-marketing.webp",
     imageAlt: "DigiSkills Digital Marketing Training Certificate for Haider Ali",
     category: "Digital Marketing",
     description: "Accredited government training covering Meta Ads Manager, Google Search/Display ads, conversion funnel architecture, audience remarketing, and end-to-end digital performance measurement.",
@@ -322,7 +330,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     program: "DigiSkills Training Program DSTP3.0-Batch-01 Aug 2025-Nov 2025",
     credentialId: "KHCVNWNMK",
     verificationUrl: "https://digiskills.pk/verify",
-    imageFilename: "/images/certificate/cert-digiskills-freelancing.jpg",
+    imageFilename: "/images/certificate/cert-digiskills-freelancing.webp",
     imageAlt: "DigiSkills Freelancing Training Certificate for Haider Ali",
     category: "Professional Freelancing",
     description: "Professional client acquisition, contract negotiation, international pricing models, project delivery frameworks, and commercial client communications.",
@@ -337,7 +345,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     program: "DigiSkills Training Program DSTP3.0-Batch-03 Apr 2026-Jul 2026",
     credentialId: "DYY67W4MK",
     verificationUrl: "https://digiskills.pk/verify",
-    imageFilename: "/images/certificate/cert-digiskills-ai-python.jpg",
+    imageFilename: "/images/certificate/cert-digiskills-ai-python.webp",
     imageAlt: "DigiSkills Artificial Intelligence Using Python Training Certificate for Haider Ali",
     category: "AI & Tech",
     description: "Applied AI models, automated data workflows, prompt architecture, and algorithmic audience pattern analysis using Python for data-driven campaign decisions.",
@@ -351,7 +359,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     issueDate: "24/09/2024",
     program: "1.5 - Month Digital Skills Training Program",
     credentialId: "LWE- 97520",
-    imageFilename: "/images/certificate/cert-lwe-social-media.jpeg",
+    imageFilename: "/images/certificate/cert-lwe-social-media.webp",
     imageAlt: "Learning With Earning Social Media Sales Marketing Certificate for Haider Ali",
     category: "Social Media & Sales",
     description: "Direct sales generation systems across Meta ecosystems, high-converting WhatsApp business funnel setups, and organic viral post sequencing for commercial brands.",
@@ -365,7 +373,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     issueDate: "24/09/2024",
     program: "1.5 - Month Digital Skills Training Program",
     credentialId: "LWE- 97520",
-    imageFilename: "/images/certificate/cert-lwe-fiverr.jpeg",
+    imageFilename: "/images/certificate/cert-lwe-fiverr.webp",
     imageAlt: "Learning With Earning Fiverr Freelancing Certificate for Haider Ali",
     category: "Marketplace Growth",
     description: "Top-rated seller methodologies, gig SEO optimization, commercial portfolio showcasing, and international enterprise lead qualification across digital marketplaces.",
@@ -379,7 +387,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     issueDate: "24/09/2024",
     program: "1.5 - Month Digital Skills Training Program",
     credentialId: "LWE-97622",
-    imageFilename: "/images/certificate/cert-lwe-video-editing.jpeg",
+    imageFilename: "/images/certificate/cert-lwe-video-editing.webp",
     imageAlt: "Learning With Earning Video Editing & Animation Certificate for Haider Ali",
     category: "Video & Animation",
     description: "High-retention short-form video production, motion graphics, commercial reel pacing, hook creation, and visual brand storytelling tailored for Meta & TikTok ads.",
@@ -393,7 +401,7 @@ export const CERTIFICATES_LIST: Certificate[] = [
     issueDate: "24/09/2024",
     program: "1.5 - Month Digital Skills Training Program",
     credentialId: "LWE- 87521",
-    imageFilename: "/images/certificate/cert-lwe-graphic-designing.jpeg",
+    imageFilename: "/images/certificate/cert-lwe-graphic-designing.webp",
     imageAlt: "Learning With Earning Graphic Designing Certificate for Haider Ali",
     category: "Graphic Design",
     description: "Visual identity design, high-converting ad banners, social feed grid aesthetics, typography hierarchy, and luxury metallic branding assets.",
@@ -691,4 +699,176 @@ export const REVIEWS_LIST: Review[] = [
     source: "Verified MH Marketing Facebook Review"
   }
 ];
+
+export const WEB_PROJECTS_LIST: WebProject[] = [
+  {
+    id: "web-01",
+    number: "01",
+    title: "CalculationHub",
+    subtitle: "Pakistan Financial & Islamic Calculators Platform",
+    liveUrl: "https://calculationhubs.com",
+    displayUrl: "calculationhubs.com",
+    imageFilename: "/images/web-projects/calculationhub.webp",
+    imageAlt: "CalculationHub live website screenshot showing Pakistan tax and Islamic calculators",
+    description:
+      "Pakistan financial & Islamic calculators platform (Salary Tax, Zakat, Property Tax, GST, Fitrana, Ushr). English + Roman Urdu, live gold/silver rates, SEO-optimised, indexed on Google.",
+    highlights: [
+      "Salary Tax, Zakat, Property Tax, GST, Fitrana & Ushr",
+      "English + Roman Urdu support",
+      "Live gold & silver rates",
+      "SEO-optimised & indexed on Google"
+    ],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"]
+  },
+  {
+    id: "web-02",
+    number: "02",
+    title: "Easy Invoice Tools",
+    subtitle: "Online Business Document Generators",
+    liveUrl: "https://easyinvoicetools.com",
+    displayUrl: "easyinvoicetools.com",
+    imageFilename: "/images/web-projects/easyinvoicetools.webp",
+    imageAlt: "Easy Invoice Tools live website screenshot showing online invoice and document tools",
+    description:
+      "Free online business document tools (invoice, quotation, receipt, salary slip generators) with WhatsApp sharing and PDF/print.",
+    highlights: [
+      "Invoice, quotation, receipt & salary slip generators",
+      "Instant PDF download & print-ready formatting",
+      "Direct WhatsApp sharing workflow",
+      "Fast client-side browser execution"
+    ],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"]
+  },
+  {
+    id: "web-03",
+    number: "03",
+    title: "Islamabad Investment",
+    subtitle: "Real Estate Company Profile Website",
+    liveUrl: "https://islamabad-investment-seven.vercel.app",
+    displayUrl: "islamabad-investment-seven.vercel.app",
+    imageFilename: "/images/web-projects/islamabad-investment.webp",
+    imageAlt: "Islamabad Investment company profile website screenshot for sectors G-15, G-16, F-15 and F-16",
+    description:
+      "Company profile website for a real-estate company in Islamabad (sectors G-15, G-16, F-15, F-16).",
+    highlights: [
+      "Dedicated sector coverage (G-15, G-16, F-15, F-16)",
+      "Clear property buying, selling & rental presentation",
+      "Direct phone and inquiry contact flow",
+      "Mobile-responsive layout"
+    ],
+    techStack: ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    id: "web-04",
+    number: "04",
+    title: "MH Marketing Portfolio",
+    subtitle: "Dual-Discipline Agency & Developer Portfolio",
+    liveUrl: "https://mhmarketing.vercel.app/",
+    displayUrl: "mhmarketing.vercel.app",
+    imageFilename: "/images/web-projects/mh-marketing-portfolio.webp",
+    imageAlt: "MH Marketing Portfolio live website screenshot showcasing Haider Ali digital marketing and web development",
+    description:
+      "This website itself — built to present Haider Ali's Digital Marketing (5+ years) and Web Development (1 year) services, live projects, credentials, and direct lead workflows.",
+    highlights: [
+      "Unified Digital Marketing + Web Development showcase",
+      "Structured JSON-LD schema & SEO metadata",
+      "Optimised WebP imagery & responsive mobile layout",
+      "Direct WhatsApp & project inquiry form"
+    ],
+    techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Python FastAPI", "Vercel"]
+  }
+];
+
+export const SKILLS_GROUPS: SkillGroup[] = [
+  {
+    id: "marketing",
+    title: "Marketing",
+    subtitle: "Paid acquisition, organic growth & conversion tracking",
+    icon: "marketing",
+    skills: [
+      "Meta Ads",
+      "Google Ads",
+      "SEO",
+      "Social Media Management",
+      "Lead Generation",
+      "Content Strategy",
+      "Analytics & Tracking"
+    ]
+  },
+  {
+    id: "development",
+    title: "Development",
+    subtitle: "Production websites, web tools & modern full-stack workflows",
+    icon: "development",
+    skills: [
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Python",
+      "HTML/CSS",
+      "Tailwind CSS",
+      "WordPress",
+      "Git/GitHub",
+      "Vercel"
+    ]
+  },
+  {
+    id: "creative",
+    title: "Creative",
+    subtitle: "Scroll-stopping ad visuals & short-form video edits",
+    icon: "creative",
+    skills: [
+      "Canva",
+      "CapCut / Video Editing",
+      "Ad Creative Design"
+    ]
+  }
+];
+
+export const FAQ_LIST: FaqItem[] = [
+  {
+    id: "faq-01",
+    category: "Web Development",
+    question: "Do you also build websites?",
+    answer:
+      "Yes, business websites, landing pages and custom web tools (live examples: CalculationHub, Easy Invoice Tools)."
+  },
+  {
+    id: "faq-02",
+    category: "General",
+    question: "Can you handle both my website and my marketing?",
+    answer:
+      "Yes, one person for website + ads + SEO, so everything works together."
+  },
+  {
+    id: "faq-03",
+    category: "Marketing",
+    question: "What services does Haider Ali (MH Marketing) specialize in?",
+    answer:
+      "Haider Ali specializes in Meta Ads (Facebook & Instagram), Google Ads, Search Engine Optimization (SEO), Social Media Management, Lead Generation, Content Strategy, Analytics & Tracking, as well as Website Development, Web Tools & Calculators, and Website SEO & Speed Optimisation."
+  },
+  {
+    id: "faq-04",
+    category: "General",
+    question: "Which countries and markets does Haider Ali serve?",
+    answer:
+      "Haider Ali works with businesses across Pakistan, the United Kingdom (UK), the United States (USA), Dubai / UAE, and Saudi Arabia."
+  },
+  {
+    id: "faq-05",
+    category: "General",
+    question: "How much experience does Haider Ali have?",
+    answer:
+      "Haider Ali has 5+ years of experience in Digital Marketing and 1 year of experience in Web Development actively building live websites and web tools, while pursuing a BSCS (4th semester) at Virtual University of Pakistan."
+  },
+  {
+    id: "faq-06",
+    category: "General",
+    question: "How can I contact Haider Ali for a project consultation?",
+    answer:
+      "You can reach Haider Ali directly on WhatsApp at +92 331 2018 512, via email at mhmarketing04@gmail.com, or through the contact inquiry form on this portfolio."
+  }
+];
+
 

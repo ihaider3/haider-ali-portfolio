@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { BrandIcon } from "./BrandIcon";
 import { CountryFlag } from "./CountryFlag";
 import { OWNER_INFO } from "../data/portfolioData";
@@ -212,8 +212,8 @@ export const HeroSection: React.FC = () => {
   const [activeFlagTooltip, setActiveFlagTooltip] = useState<string | null>(null);
   const [activePlatformTooltip, setActivePlatformTooltip] = useState<string | null>(null);
 
-  // Responsive radii: slightly lifted up and tightened so orbit passes completely ABOVE name badge
-  const [radii, setRadii] = useState({ rx: 275, ry: 74 });
+  // Responsive radii: tuned so orbit stays balanced around portrait without overlapping left copy
+  const [radii, setRadii] = useState({ rx: 235, ry: 68 });
   const angleRef = useRef(0);
   const isHoveredRef = useRef(false);
   const iconRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -223,11 +223,13 @@ export const HeroSection: React.FC = () => {
     const updateRadii = () => {
       if (typeof window === "undefined") return;
       if (window.innerWidth < 640) {
-        setRadii({ rx: 175, ry: 50 });
+        setRadii({ rx: 165, ry: 48 });
       } else if (window.innerWidth < 1024) {
-        setRadii({ rx: 230, ry: 64 });
+        setRadii({ rx: 215, ry: 62 });
+      } else if (window.innerWidth < 1400) {
+        setRadii({ rx: 232, ry: 66 });
       } else {
-        setRadii({ rx: 275, ry: 74 });
+        setRadii({ rx: 265, ry: 72 });
       }
     };
 
@@ -236,8 +238,13 @@ export const HeroSection: React.FC = () => {
     return () => window.removeEventListener("resize", updateRadii);
   }, []);
 
-  // Continuous 60fps auto-rotation of all 10 icons and 10 golden beads (no empty gaps, lifted above name)
+  // Continuous auto-rotation of all 10 icons and 10 golden beads (skipped if prefers-reduced-motion)
   useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     let animId: number;
     const tiltRad = (-18 * Math.PI) / 180;
     const cosTilt = Math.cos(tiltRad);
@@ -346,7 +353,7 @@ export const HeroSection: React.FC = () => {
           <ScrollReveal
             initialVisible={true}
             delay={0}
-            className="lg:col-span-7 flex flex-col items-start text-left z-10"
+            className="lg:col-span-7 flex flex-col items-start text-left z-10 lg:pr-8"
           >
             {/* Metallic Gold Eyebrow Badge */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-[#050D20]/90 border border-[#D4AF37]/40 shadow-[0_0_18px_rgba(212,175,55,0.18)] mb-5 backdrop-blur-md">
@@ -358,53 +365,51 @@ export const HeroSection: React.FC = () => {
                 MH MARKETING
               </span>
               <span className="text-white/20">|</span>
-              <span className="text-xs text-slate-300 font-medium">Digital Marketing Expert</span>
+              <span className="text-xs text-slate-300 font-medium">Digital Marketing &amp; Web Development</span>
             </div>
 
             {/* Main H1 Heading */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-extrabold tracking-tight text-white leading-[1.12] mb-4 sm:mb-5">
-              DIGITAL MARKETING THAT TURNS{" "}
-              <span className="metallic-gold-heading">
-                ATTENTION
-              </span>{" "}
-              INTO{" "}
-              <span className="metallic-gold-heading">
-                GROWTH.
-              </span>
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] xl:text-[3.45rem] font-extrabold tracking-tight text-white leading-[1.12] mb-4 sm:mb-5">
+              DIGITAL MARKETING THAT{" "}
+              <span className="metallic-gold-heading">GROWS BRANDS</span>{" "}
+              &amp; WEBSITES BUILT FOR{" "}
+              <span className="metallic-gold-heading">REAL BUSINESSES.</span>
             </h1>
 
             {/* Supporting Pitch */}
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-6">
-              I’m <strong className="text-white font-semibold">Haider Ali</strong>, a Digital Marketing Expert helping businesses build a stronger digital presence, reach the right audience and turn online attention into meaningful opportunities.
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-5">
+              I’m <strong className="text-white font-semibold">Haider Ali</strong> — a Digital Marketing expert (5+ years) and Web Developer (1 year) in Islamabad, Pakistan. I run Meta Ads, Google Ads &amp; SEO that bring attention, and build the websites and web tools that convert it.
             </p>
 
-            {/* Prominent CTA Buttons Group */}
+            {/* 4 Key Hero Proof Badges */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {OWNER_INFO.heroBadges.map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#050E24]/90 border border-[#D4AF37]/35 text-xs font-semibold text-[#FFF4C2]"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                  <span>{badge}</span>
+                </span>
+              ))}
+            </div>
+
+            {/* Two Clear CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-              {/* View My Work (High Contrast, Prominent Metallic Outline) */}
               <Link
                 href="#projects"
-                className="metallic-outline-button px-6 py-3.5 sm:px-7 sm:py-4 rounded-full text-sm sm:text-base font-bold flex items-center justify-center gap-2 group/btn cursor-pointer shadow-lg"
+                className="metallic-gold-button px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-xl group/btn cursor-pointer flex-1 sm:flex-initial min-h-[48px]"
               >
                 <span>View My Work</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FFF4C2] transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5" />
               </Link>
 
-              {/* Let's Work Together (User-specified Specular Metallic Gold Gradient) */}
-              <Link
-                href="#contact"
-                className="metallic-gold-button px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-xl group/btn cursor-pointer"
-              >
-                <span>Let’s Work Together</span>
-                <Sparkles className="w-4 h-4" />
-              </Link>
-
-              {/* WhatsApp Me */}
               <a
                 href={OWNER_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Haider Ali"
-                className="px-5 py-3.5 sm:px-6 sm:py-4 rounded-full border border-emerald-500/50 bg-emerald-950/35 text-emerald-400 hover:bg-emerald-900/50 hover:border-emerald-400 transition-all text-sm sm:text-base font-bold flex items-center justify-center gap-2 w-full sm:w-auto shadow-md cursor-pointer"
+                className="px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-emerald-500/50 bg-emerald-950/35 text-emerald-400 hover:bg-emerald-900/50 hover:border-emerald-400 transition-all text-sm sm:text-base font-bold flex items-center justify-center gap-2 flex-1 sm:flex-initial min-h-[48px] shadow-md cursor-pointer"
               >
                 <BrandIcon name="whatsapp" size={19} />
                 <span>WhatsApp Me</span>
@@ -506,18 +511,19 @@ export const HeroSection: React.FC = () => {
 
                   {/* Haider Ali's Actual Authentic Photo */}
                   <Image
-                    src="/images/profile/haider-portrait.jpg"
-                    alt="Haider Ali — Digital Marketing Expert"
-                    fill
+                    src="/images/profile/haider-portrait.webp"
+                    alt="Haider Ali — Digital Marketing & Web Development Professional"
+                    width={330}
+                    height={460}
                     priority
                     sizes="(max-width: 640px) 270px, (max-width: 1024px) 310px, 330px"
-                    className="object-cover object-[50%_15%] filter contrast-105 brightness-98 transition-transform duration-700 group-hover/card:scale-105"
+                    className="w-full h-full object-cover object-[50%_15%] filter contrast-105 brightness-98 transition-transform duration-700 group-hover/card:scale-105"
                   />
 
                   {/* Dark navy gradient vignette at bottom */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#020614] via-transparent to-transparent opacity-85 z-10" />
 
-                  {/* ATTACHED PORTRAIT DETAILS CARD (HAIDER ALI + Authentic Verified + Digital Marketing Expert + Founder MH Marketing) */}
+                  {/* ATTACHED PORTRAIT DETAILS CARD */}
                   <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 p-3 sm:p-3.5 rounded-2xl bg-gradient-to-b from-[#06122F]/92 via-[#040C22]/96 to-[#020614]/98 backdrop-blur-xl border border-[#F3CF7A]/60 shadow-[0_12px_35px_rgba(0,0,0,0.9),0_0_25px_rgba(212,175,55,0.35)] text-center transition-all duration-300 group-hover/card:border-[#FFF4C2] group-hover/card:shadow-[0_16px_45px_rgba(0,0,0,0.95),0_0_40px_rgba(212,175,55,0.55)] z-20">
                     {/* Line 1: HAIDER ALI + Authentic Blue Verified Badge */}
                     <div className="flex items-center justify-center gap-2">
@@ -527,12 +533,12 @@ export const HeroSection: React.FC = () => {
                       <AuthenticVerifiedBadge size={22} />
                     </div>
 
-                    {/* Line 2: Digital Marketing Expert */}
-                    <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.16em] text-slate-200 uppercase mt-1 drop-shadow-sm">
-                      Digital Marketing Expert
+                    {/* Line 2: Digital Marketing & Web Dev */}
+                    <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.14em] text-slate-200 uppercase mt-1 drop-shadow-sm">
+                      Digital Marketing &amp; Web Dev
                     </p>
 
-                    {/* Line 3: FOUNDER • MH MARKETING (Exact Picture 2 addition) */}
+                    {/* Line 3: FOUNDER • MH MARKETING */}
                     <p className="text-[10px] sm:text-[11px] font-bold tracking-widest metallic-gold-subtle uppercase mt-0.5">
                       FOUNDER • MH MARKETING
                     </p>
@@ -684,23 +690,23 @@ export const HeroSection: React.FC = () => {
           className="w-full mt-8 sm:mt-10 lg:mt-12"
         >
           <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 p-3 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 shadow-[0_12px_40px_rgba(2,6,18,0.7),inset_0_0_20px_rgba(212,175,55,0.06)]">
-            {/* Box 1: 5+ Years Experience */}
+            {/* Box 1: 5+ Years Digital Marketing */}
             <div className="flex flex-col items-center sm:items-start justify-center p-3 sm:p-4 rounded-xl bg-[#06122D]/60 border border-[#D4AF37]/15 hover:border-[#D4AF37]/40 transition-all duration-300 group min-h-[108px]">
               <span className="text-2xl sm:text-3xl lg:text-4xl font-black metallic-gold-text tracking-tight group-hover:scale-105 transition-transform origin-left">
-                5+
+                5+ Years
               </span>
               <span className="text-xs sm:text-sm text-slate-300 font-semibold mt-1 text-center sm:text-left">
-                Years Experience
+                Digital Marketing
               </span>
             </div>
 
-            {/* Box 2: Multiple Managed Pages & Projects */}
+            {/* Box 2: 1 Year Web Development — Live Products */}
             <div className="flex flex-col items-center sm:items-start justify-center p-3 sm:p-4 rounded-xl bg-[#06122D]/60 border border-[#D4AF37]/15 hover:border-[#D4AF37]/40 transition-all duration-300 group min-h-[108px]">
               <span className="text-xl sm:text-2xl lg:text-3xl font-black metallic-gold-text tracking-tight group-hover:scale-105 transition-transform origin-left">
-                Multiple
+                1 Year
               </span>
               <span className="text-xs sm:text-sm text-slate-300 font-semibold mt-1 text-center sm:text-left">
-                Managed Pages &amp; Projects
+                Web Dev • Live Products
               </span>
             </div>
 

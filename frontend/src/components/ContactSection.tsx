@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Send, CheckCircle2, AlertCircle, Phone, Mail, MapPin } from "lucide-react";
 import { OWNER_INFO } from "../data/portfolioData";
 import { BrandIcon } from "./BrandIcon";
@@ -27,8 +27,22 @@ export const ContactSection: React.FC = () => {
     "Content & Creative",
     "Analytics & Tracking",
     "E-commerce / Digital Growth",
+    "Website Development",
+    "Web Tools / Calculators",
+    "Website SEO & Speed Optimisation",
     "Other"
   ];
+
+  useEffect(() => {
+    const handleSelectService = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      if (customEvent.detail && serviceOptions.includes(customEvent.detail)) {
+        setService(customEvent.detail);
+      }
+    };
+    window.addEventListener("mh-select-service", handleSelectService);
+    return () => window.removeEventListener("mh-select-service", handleSelectService);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -220,7 +234,7 @@ export const ContactSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3">
+            <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-3">
               {socialChannels.map((item) => (
                 <a
                   key={item.name}
@@ -228,7 +242,7 @@ export const ContactSection: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Connect with MH Marketing on ${item.name}`}
-                  className="flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl bg-white/[0.03] hover:bg-[#D4AF37]/15 border border-white/5 hover:border-[#F3CF7A] transition-all duration-300 group cursor-pointer hover:-translate-y-1 shadow-sm"
+                  className="min-w-0 flex flex-col items-center justify-center p-2 sm:p-3 rounded-xl bg-white/[0.03] hover:bg-[#D4AF37]/15 border border-white/5 hover:border-[#F3CF7A] transition-all duration-300 group cursor-pointer hover:-translate-y-1 shadow-sm"
                 >
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#040B1D] border border-white/10 group-hover:border-[#D4AF37]/50 flex items-center justify-center transition-all shadow-inner">
                     <BrandIcon name={item.icon} size={item.icon === "whatsapp" ? 20 : 18} mode="authentic" />

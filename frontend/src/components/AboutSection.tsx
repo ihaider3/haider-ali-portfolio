@@ -2,7 +2,7 @@
 
 import React from "react";
 import { OWNER_INFO } from "../data/portfolioData";
-import { Globe, Sparkles } from "lucide-react";
+import { Globe, GraduationCap, Code2 } from "lucide-react";
 import { CountryFlag } from "./CountryFlag";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -30,14 +30,14 @@ export const AboutSection: React.FC = () => {
             </span>
             <span className="text-white/20">|</span>
             <span className="text-xs text-slate-300 font-semibold tracking-wider uppercase">
-              The Marketing Mind Behind MH Marketing
+              Digital Marketing &amp; Web Development
             </span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.18] mb-3">
-            Strategy, Creativity &amp; Digital Growth —{" "}
+            Marketing Strategy &amp; Web Development —{" "}
             <span className="metallic-gold-heading">
-              Built Around Your Business.
+              Working Together.
             </span>
           </h2>
         </ScrollReveal>
@@ -48,7 +48,7 @@ export const AboutSection: React.FC = () => {
           <ScrollReveal delay={100} className="lg:col-span-7 space-y-4 sm:space-y-5 text-slate-300 text-base sm:text-lg leading-relaxed">
             <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#040C22]/90 backdrop-blur-xl border border-[#F3CF7A]/40 shadow-[0_12px_35px_rgba(2,6,18,0.85),inset_0_0_20px_rgba(212,175,55,0.06)]">
               <p>
-                I’m <strong className="text-white font-bold">Haider Ali</strong>, a Digital Marketing Expert with 5+ years of experience in digital marketing. I work across social media management, paid advertising, content strategy, lead generation, SEO and digital growth.
+                <strong className="text-white font-bold">Haider Ali</strong> is a Digital Marketing expert (5+ years) who also builds websites and web tools (1 year). He does not only run ads — he builds the websites, landing pages and tools that ads send traffic to, so marketing and development work together.
               </p>
             </div>
 
@@ -66,8 +66,23 @@ export const AboutSection: React.FC = () => {
               </p>
 
               <p className="text-slate-300">
-                My approach combines creative content with practical marketing strategy — understanding the audience, building the right message, managing platforms consistently and using data to improve decisions.
+                My approach combines creative content, paid advertising, and live web products — understanding the audience, building fast websites and online tools, and connecting campaigns to real conversions.
               </p>
+            </div>
+
+            {/* Education Card */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#040C22]/90 backdrop-blur-xl border border-[#D4AF37]/35 shadow-md flex items-start sm:items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5 text-[#F3CF7A]" />
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#38BDF8] block">
+                  Education
+                </span>
+                <p className="text-sm sm:text-base font-bold text-white mt-0.5">
+                  {OWNER_INFO.education}
+                </p>
+              </div>
             </div>
 
             {/* Geographic Markets & Campaign Reach with Authentic Flags */}
@@ -182,28 +197,23 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Stat 4: Multi-Platform Coordinated Execution */}
+            {/* Stat 4: Web Development & Unified Execution */}
             <div className="p-5 sm:p-5.5 rounded-2xl sm:rounded-3xl bg-[#040C22]/85 backdrop-blur-xl border border-[#D4AF37]/30 hover:border-[#F3CF7A] hover:shadow-[0_12px_35px_rgba(2,6,18,0.9),0_0_25px_rgba(212,175,55,0.25)] transition-all duration-300 group flex items-start gap-4">
-              {/* Realistic 3D Command Hub with Gold Node Arrows */}
               <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#FFE58F] via-[#D4AF37] to-[#8F6A2A] p-[2px] shadow-[0_4px_16px_rgba(212,175,55,0.4)] shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <div className="w-full h-full rounded-[14px] bg-[#040C22] flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.35)_0%,transparent_70%)]" />
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" className="relative z-10 drop-shadow-[0_2px_6px_rgba(243,207,122,0.6)]">
-                    <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9" fill="#061334" stroke="#F3CF7A" strokeWidth="1.5" />
-                    <circle cx="12" cy="12" r="3.2" fill="#D4AF37" />
-                    <circle cx="12" cy="12" r="1.2" fill="#FFFFFF" />
-                  </svg>
+                  <Code2 className="w-6 h-6 text-[#FFF4C2] relative z-10" />
                 </div>
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-black metallic-gold-heading">
-                  Multi-Platform
+                  1 Year Web Dev
                 </p>
                 <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider metallic-gold-subtle mt-0.5">
-                  Coordinated Execution
+                  Live Products &amp; Landing Pages
                 </p>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1">
-                  Facebook, Instagram, Google Ads, SEO, and direct WhatsApp lead workflows.
+                  Next.js, TypeScript, business websites &amp; online tools working alongside Meta Ads, Google Ads &amp; SEO.
                 </p>
               </div>
             </div>

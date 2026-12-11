@@ -14,12 +14,14 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
-    { name: "Home", href: "#hero" },
     { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
-    { name: "Reviews", href: "#reviews" },
+    { name: "Marketing Projects", href: "#projects" },
+    { name: "Web Projects", href: "#web-projects" },
+    { name: "Skills", href: "#skills" },
     { name: "Certificates", href: "#certificates" },
+    { name: "Reviews", href: "#reviews" },
+    { name: "FAQ", href: "#faq" },
     { name: "Contact", href: "#contact" }
   ];
 
@@ -42,13 +44,14 @@ export const Footer: React.FC = () => {
           {/* Left: MH Marketing Official Brand */}
           <div className="md:col-span-4 flex flex-col space-y-4">
             <div className="flex items-center gap-3.5">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37]/50 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4AF37]/50 shadow-[0_0_20px_rgba(212,175,55,0.3)] shrink-0">
                 <Image
-                  src="/images/logo/mh-marketing.png"
+                  src="/images/logo/mh-marketing-header.webp"
                   alt="MH Marketing Official Logo"
-                  fill
+                  width={56}
+                  height={56}
                   sizes="56px"
-                  className="object-contain"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div>
@@ -62,7 +65,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-              Digital marketing built around strategy, creativity and growth. Helping businesses turn online attention into measurable opportunities.
+              Digital marketing (5+ years) and web development (1 year) working together — Meta Ads, Google Ads, SEO, business websites, and live web tools.
             </p>
           </div>
 
@@ -71,11 +74,12 @@ export const Footer: React.FC = () => {
             <div className="relative w-16 h-16 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-[#D4AF37] to-[#FFF4C2] shadow-[0_0_22px_rgba(212,175,55,0.35)]">
               <div className="relative w-full h-full rounded-full overflow-hidden bg-[#02050E]">
                 <Image
-                  src="/images/profile/haider-portrait.jpg"
-                  alt="Haider Ali Digital Marketing Expert"
-                  fill
+                  src="/images/profile/haider-portrait.webp"
+                  alt="Haider Ali Digital Marketing and Web Development"
+                  width={64}
+                  height={64}
                   sizes="64px"
-                  className="object-cover object-[50%_15%]"
+                  className="w-full h-full object-cover object-[50%_15%]"
                 />
               </div>
             </div>
@@ -85,12 +89,12 @@ export const Footer: React.FC = () => {
                 Haider Ali
               </h4>
               <p className="text-xs metallic-gold-text font-semibold">
-                Digital Marketing Expert
+                Digital Marketing &amp; Web Development
               </p>
             </div>
 
             <p className="text-xs text-slate-400 max-w-xs">
-              5+ years managing cross-industry digital campaigns in Pakistan and international markets.
+              5+ years in Digital Marketing • 1 year in Web Development • BSCS in progress, Virtual University of Pakistan.
             </p>
           </div>
 
