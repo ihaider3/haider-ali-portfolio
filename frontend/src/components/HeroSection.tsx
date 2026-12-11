@@ -356,16 +356,16 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-7 flex flex-col items-start text-left z-10 lg:pr-8"
           >
             {/* Metallic Gold Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-[#050D20]/90 border border-[#D4AF37]/40 shadow-[0_0_18px_rgba(212,175,55,0.18)] mb-5 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-1.5 sm:py-1 rounded-2xl sm:rounded-full bg-[#050D20]/90 border border-[#D4AF37]/40 shadow-[0_0_18px_rgba(212,175,55,0.18)] mb-5 backdrop-blur-md">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F3CF7A] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
               </span>
-              <span className="text-xs font-bold tracking-widest metallic-gold-text uppercase">
+              <span className="text-[11px] sm:text-xs font-bold tracking-widest metallic-gold-text uppercase whitespace-nowrap">
                 MH MARKETING
               </span>
-              <span className="text-white/20">|</span>
-              <span className="text-xs text-slate-300 font-medium">Digital Marketing &amp; Web Development</span>
+              <span className="text-white/20 hidden sm:inline">|</span>
+              <span className="text-[11px] sm:text-xs text-slate-300 font-medium">Digital Marketing &amp; Web Development</span>
             </div>
 
             {/* Main H1 Heading */}
@@ -395,13 +395,13 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Two Clear CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
               <Link
                 href="#projects"
-                className="metallic-gold-button px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-xl group/btn cursor-pointer flex-1 sm:flex-initial min-h-[48px]"
+                className="metallic-gold-button px-7 py-3.5 sm:px-8 sm:py-4 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-xl group/btn cursor-pointer sm:flex-initial min-h-[48px] whitespace-nowrap"
               >
                 <span>View My Work</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5 shrink-0" />
               </Link>
 
               <a
@@ -409,7 +409,7 @@ export const HeroSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Haider Ali"
-                className="px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-emerald-500/50 bg-emerald-950/35 text-emerald-400 hover:bg-emerald-900/50 hover:border-emerald-400 transition-all text-sm sm:text-base font-bold flex items-center justify-center gap-2 flex-1 sm:flex-initial min-h-[48px] shadow-md cursor-pointer"
+                className="px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-emerald-500/50 bg-emerald-950/35 text-emerald-400 hover:bg-emerald-900/50 hover:border-emerald-400 transition-all text-sm sm:text-base font-bold flex items-center justify-center gap-2 sm:flex-initial min-h-[48px] shadow-md cursor-pointer whitespace-nowrap"
               >
                 <BrandIcon name="whatsapp" size={19} />
                 <span>WhatsApp Me</span>

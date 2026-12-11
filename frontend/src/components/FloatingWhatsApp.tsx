@@ -19,7 +19,7 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <>
       {/* Floating Action Dock: Fixed in bottom-right corner */}
-      <div className="fixed bottom-6 right-5 sm:right-6 z-40 flex flex-col items-end gap-3.5 select-none">
+      <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3.5 select-none">
         
         {/* ===================================================================
             BUTTON 1: AI MARKETING ASSISTANT (MH Marketing AI)
@@ -67,13 +67,13 @@ export const FloatingWhatsApp: React.FC = () => {
             =================================================================== */}
         <div className="relative flex items-center group/wa">
           
-          {/* Animated Professional "Chat on WhatsApp" Pill (Nudges & Shimmers) */}
+          {/* Animated Professional "Chat on WhatsApp" Pill (Desktop/Tablet so mobile stays unobstructed) */}
           <a
             href={OWNER_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp with Haider Ali"
-            className="relative overflow-hidden flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#03091B]/95 hover:bg-[#061824] border border-emerald-500/50 hover:border-emerald-400 shadow-[0_4px_22px_rgba(0,0,0,0.85),0_0_16px_rgba(37,211,102,0.25)] backdrop-blur-md transition-all duration-300 hover:scale-105 cursor-pointer animate-wa-pill-nudge group/pill"
+            className="hidden sm:flex relative overflow-hidden items-center gap-2 px-4 py-2 rounded-full bg-[#03091B]/95 hover:bg-[#061824] border border-emerald-500/50 hover:border-emerald-400 shadow-[0_4px_22px_rgba(0,0,0,0.85),0_0_16px_rgba(37,211,102,0.25)] backdrop-blur-md transition-all duration-300 hover:scale-105 cursor-pointer animate-wa-pill-nudge group/pill"
           >
             {/* Subtle light beam sweep across pill */}
             <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-emerald-400/20 to-transparent -skew-x-12 animate-wa-shimmer pointer-events-none" />
@@ -90,9 +90,9 @@ export const FloatingWhatsApp: React.FC = () => {
             </span>
           </a>
 
-          {/* Animated Hand Icon (Smoothly points and moves towards WhatsApp button) */}
+          {/* Animated Hand Icon (Desktop/Tablet) */}
           <div
-            className="relative mx-1.5 sm:mx-2 text-2xl sm:text-[28px] leading-none select-none pointer-events-none z-20 animate-wa-hand-gesture flex items-center justify-center filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+            className="hidden sm:flex relative mx-2 text-[28px] leading-none select-none pointer-events-none z-20 animate-wa-hand-gesture items-center justify-center filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
             aria-hidden="true"
           >
             👉

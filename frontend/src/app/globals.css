@@ -75,17 +75,6 @@
       -webkit-tap-highlight-color: transparent;
     }
   }
-
-  /* Core Web Vitals Turbo: defer layout & paint of offscreen sections */
-  #about,
-  #services,
-  #projects,
-  #certificates,
-  #reviews,
-  #contact {
-    content-visibility: auto;
-    contain-intrinsic-size: 800px;
-  }
 }
 
 /* Professional Balanced Metallic Gold Typography (True Studio Gold Luster) */
